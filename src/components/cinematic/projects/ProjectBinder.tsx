@@ -754,11 +754,11 @@ export function ProjectBinder({
                       <span className="rbk-ss" />
                       {/* right page */}
                       <div className="rbk-face rf1 rbk-pp rbk-holes">
-                        <div className="absolute inset-0 flex flex-col pl-[calc(96*var(--k))] pr-[calc(54*var(--k))] pb-[calc(44*var(--k))]">
-                          <figure className="rbk-im shrink-0" style={{ height: 'calc(830 * var(--k))', flex: '0 0 auto' }}>
+                        <div className="absolute inset-0 flex flex-col pt-[calc(44*var(--k))] pl-[calc(96*var(--k))] pr-[calc(54*var(--k))] pb-[calc(44*var(--k))]">
+                          <figure className="rbk-im shrink-0">
                             <BinderProjectPlate id={project.id} />
                           </figure>
-                          <figcaption className="mt-[calc(16*var(--k))] font-mono text-[calc(19*var(--k))] leading-snug text-[#5E5A54]">
+                          <figcaption className="mt-[calc(20*var(--k))] font-mono text-[calc(19*var(--k))] leading-snug text-[#5E5A54]">
                             {meta.figureCaption}
                           </figcaption>
 

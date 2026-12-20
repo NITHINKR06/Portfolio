@@ -51,4 +51,32 @@ describe('ProjectDetailModal', () => {
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(onClose).toHaveBeenCalled();
   });
+
+  it('displays thumbnail switcher and switches active image when project has multiple screenshots', () => {
+    const walrus = portfolioData.projects.find((p) => (p.screenshots?.length ?? 0) > 1);
+    expect(walrus).toBeDefined();
+    if (!walrus) return;
+
+    render(
+      <ProjectDetailModal
+        project={walrus}
+        projects={portfolioData.projects}
+        onSelectProject={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    );
+
+    const thumbButtons = screen.getAllByRole('button', { name: /view screenshot 2 of/i });
+    expect(thumbButtons.length).toBeGreaterThanOrEqual(1);
+    fireEvent.click(thumbButtons[0]);
+    expect(screen.getAllByText(`Screen 2 of ${walrus.screenshots!.length}`).length).toBeGreaterThanOrEqual(1);
+
+    // Expanding a screenshot opens the lightbox and Escape closes only the lightbox first
+    const expandButtons = screen.getAllByRole('button', { name: /expand screenshot/i });
+    fireEvent.click(expandButtons[0]);
+    expect(screen.getByRole('button', { name: /close expanded preview/i })).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('button', { name: /close expanded preview/i })).not.toBeInTheDocument();
+  });
 });

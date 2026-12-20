@@ -412,13 +412,12 @@
     #f0ece1;
 }
 
-/* image plate bleeds off the top; blueprint plates keep their own fonts */
+/* editorial showcase plate container */
 .rbk-im {
   position: relative;
   width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: #eae5da;
+  overflow: visible;
+  background: transparent;
 }
 
 .rbk-blueprint {
@@ -558,15 +557,8 @@
 }
 
 .rbk-card .rbk-im {
-  height: auto;
-  aspect-ratio: 3 / 2;
-}
-
-.rbk-card .rbk-im > * {
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
+  height: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {

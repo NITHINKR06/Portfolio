@@ -75,10 +75,22 @@ export function useLenis() {
       gsap.ticker.lagSmoothing(0);
     }
 
+    const handleScrollLock = (event: Event) => {
+      const customEvent = event as CustomEvent<{ locked?: boolean }>;
+      if (!lenis) return;
+      if (customEvent.detail?.locked) {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    };
+
     window.addEventListener('lenis-scroll-to', handleScrollTo as EventListener);
+    window.addEventListener('lenis-scroll-lock', handleScrollLock as EventListener);
 
     return () => {
       window.removeEventListener('lenis-scroll-to', handleScrollTo as EventListener);
+      window.removeEventListener('lenis-scroll-lock', handleScrollLock as EventListener);
       if (tickerFn) {
         gsap.ticker.remove(tickerFn);
         gsap.ticker.lagSmoothing(500, 33); // restore GSAP's defaults

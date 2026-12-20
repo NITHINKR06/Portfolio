@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 import { portfolioData, type Project } from '../data';
 import { buildProjectDossier } from './project-modal';
 
@@ -14,6 +14,131 @@ interface ProjectDetailModalProps {
 
 const SECTION_LABELS = ['Overview', 'How it works', 'Stack', 'Source'] as const;
 
+interface ProjectScreenshotGalleryProps {
+  screenshots: string[];
+  projectName: string;
+  activeIndex: number;
+  onSelectIndex: (idx: number) => void;
+  onImageError: (src: string) => void;
+  onExpand?: () => void;
+  compact?: boolean;
+}
+
+function ProjectScreenshotGallery({
+  screenshots,
+  projectName,
+  activeIndex,
+  onSelectIndex,
+  onImageError,
+  onExpand,
+  compact = false,
+}: ProjectScreenshotGalleryProps) {
+  if (screenshots.length === 0) return null;
+
+  const safeIndex = Math.min(activeIndex, screenshots.length - 1);
+  const currentSrc = screenshots[safeIndex];
+  const hasMultiple = screenshots.length > 1;
+
+  return (
+    <div className={compact ? 'mt-4' : 'mt-6'}>
+      <div className="relative rounded-[14px] overflow-hidden border border-[#ebe5da] bg-[#f2eee6]">
+        <button
+          type="button"
+          onClick={onExpand}
+          aria-label={`Expand ${projectName} screenshot ${safeIndex + 1}`}
+          className={`w-full flex items-center justify-center bg-[#f2eee6] p-0 border-0 cursor-zoom-in block ${
+            compact ? 'aspect-[16/10]' : 'min-h-[260px] max-h-[420px]'
+          }`}
+        >
+          <img
+            src={currentSrc}
+            alt={`${projectName} preview ${safeIndex + 1} of ${screenshots.length}`}
+            onError={() => onImageError(currentSrc)}
+            className={`w-full object-contain object-center block ${
+              compact ? 'h-full' : 'h-auto max-h-[420px]'
+            }`}
+          />
+        </button>
+
+        <div className="flex items-center justify-between px-3.5 py-2 border-t border-[#ebe5da] bg-[#fbf9f5]">
+          <span className="text-[12.5px] font-medium text-[#7a746a] tabular-nums">
+            {hasMultiple ? `Screen ${safeIndex + 1} of ${screenshots.length}` : 'Preview'}
+          </span>
+          <div className="flex items-center gap-1.5">
+            {hasMultiple && (
+              <>
+                <button
+                  type="button"
+                  aria-label="Previous screenshot"
+                  onClick={() =>
+                    onSelectIndex((safeIndex - 1 + screenshots.length) % screenshots.length)
+                  }
+                  className="w-7 h-7 rounded-full border border-[#e2dccf] bg-[#fbf9f5] hover:bg-[#efeae0] text-[#1c1b19] flex items-center justify-center cursor-pointer transition-colors"
+                >
+                  <ChevronLeft size={13} strokeWidth={1.8} />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next screenshot"
+                  onClick={() => onSelectIndex((safeIndex + 1) % screenshots.length)}
+                  className="w-7 h-7 rounded-full border border-[#e2dccf] bg-[#fbf9f5] hover:bg-[#efeae0] text-[#1c1b19] flex items-center justify-center cursor-pointer transition-colors"
+                >
+                  <ChevronRight size={13} strokeWidth={1.8} />
+                </button>
+              </>
+            )}
+            {onExpand && (
+              <button
+                type="button"
+                aria-label="Expand screenshot"
+                onClick={onExpand}
+                className="w-7 h-7 rounded-full border border-[#e2dccf] bg-[#fbf9f5] hover:bg-[#efeae0] text-[#1c1b19] flex items-center justify-center cursor-pointer transition-colors"
+              >
+                <Maximize2 size={12} strokeWidth={1.8} />
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {hasMultiple && (
+        <div
+          className="mt-2.5 flex items-center gap-2 overflow-x-auto project-chips pb-0.5"
+          role="list"
+          aria-label={`${projectName} screenshots`}
+        >
+          {screenshots.map((src, idx) => {
+            const isSelected = idx === safeIndex;
+            return (
+              <button
+                key={src + idx}
+                type="button"
+                aria-label={`View screenshot ${idx + 1} of ${screenshots.length}`}
+                aria-pressed={isSelected}
+                onClick={() => onSelectIndex(idx)}
+                className={`relative flex-none aspect-[16/10] ${
+                  compact ? 'w-20' : 'w-24'
+                } rounded-[10px] overflow-hidden border bg-[#f2eee6] cursor-pointer transition-all ${
+                  isSelected
+                    ? 'border-[#1c1b19] ring-1 ring-[#1c1b19]'
+                    : 'border-[#ebe5da] opacity-70 hover:opacity-100'
+                }`}
+              >
+                <img
+                  src={src}
+                  alt={`${projectName} thumbnail ${idx + 1}`}
+                  onError={() => onImageError(src)}
+                  className="w-full h-full object-contain object-center block"
+                />
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export const ProjectDetailModal = ({
   project,
   projects,
@@ -21,6 +146,8 @@ export const ProjectDetailModal = ({
   onClose,
 }: ProjectDetailModalProps) => {
   const [activeSection, setActiveSection] = useState(0);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [isImageZoomed, setIsImageZoomed] = useState(false);
   const [hiddenImages, setHiddenImages] = useState<Record<string, boolean>>({});
   const desktopScrollRef = useRef<HTMLDivElement | null>(null);
   const mobileScrollRef = useRef<HTMLDivElement | null>(null);
@@ -44,8 +171,12 @@ export const ProjectDetailModal = ({
 
   const dossier = useMemo(() => (project ? buildProjectDossier(project) : null), [project]);
 
+  const visibleScreenshots = dossier ? dossier.screenshots.filter((src) => !hiddenImages[src]) : [];
+
   useEffect(() => {
     setActiveSection(0);
+    setActiveImageIndex(0);
+    setIsImageZoomed(false);
     setHiddenImages({});
     if (desktopScrollRef.current) desktopScrollRef.current.scrollTop = 0;
     if (mobileScrollRef.current) mobileScrollRef.current.scrollTop = 0;
@@ -58,6 +189,16 @@ export const ProjectDetailModal = ({
   useEffect(() => {
     if (!project) return;
     const onKey = (e: KeyboardEvent) => {
+      if (isImageZoomed) {
+        if (e.key === 'Escape') {
+          setIsImageZoomed(false);
+        } else if (e.key === 'ArrowLeft' && visibleScreenshots.length > 1) {
+          setActiveImageIndex((idx) => (idx - 1 + visibleScreenshots.length) % visibleScreenshots.length);
+        } else if (e.key === 'ArrowRight' && visibleScreenshots.length > 1) {
+          setActiveImageIndex((idx) => (idx + 1) % visibleScreenshots.length);
+        }
+        return;
+      }
       if (e.key === 'Escape') {
         onClose();
       } else if (e.key === 'ArrowLeft' && prevProject && onSelectProject) {
@@ -68,7 +209,7 @@ export const ProjectDetailModal = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [project, prevProject, nextProject, onSelectProject, onClose]);
+  }, [project, prevProject, nextProject, onSelectProject, onClose, isImageZoomed, visibleScreenshots.length]);
 
   useEffect(() => {
     if (!project) return;
@@ -77,9 +218,11 @@ export const ProjectDetailModal = ({
     const prevHtmlOverflow = html.style.overflow;
     document.body.style.overflow = 'hidden';
     html.style.overflow = 'hidden';
+    window.dispatchEvent(new CustomEvent('lenis-scroll-lock', { detail: { locked: true } }));
     return () => {
       document.body.style.overflow = prevBodyOverflow;
       html.style.overflow = prevHtmlOverflow;
+      window.dispatchEvent(new CustomEvent('lenis-scroll-lock', { detail: { locked: false } }));
     };
   }, [project]);
 
@@ -98,7 +241,6 @@ export const ProjectDetailModal = ({
   if (!project || !dossier) return null;
 
   const positionLabel = `Project ${currentIndex + 1} of ${projectList.length}`;
-  const visibleScreenshots = dossier.screenshots.filter((src) => !hiddenImages[src]);
   const primaryActionHref = dossier.repoUrl || dossier.liveUrl;
   const primaryActionLabel = dossier.repoUrl ? 'Open on GitHub' : 'Open Live Demo';
 
@@ -113,12 +255,15 @@ export const ProjectDetailModal = ({
     <AnimatePresence>
       <motion.div
         key="project-modal-backdrop"
+        data-lenis-prevent
+        data-lenis-prevent-wheel
+        data-lenis-prevent-touch
         initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
         transition={{ duration: 0.25 }}
         onClick={onClose}
-        className="fixed inset-0 z-[90] flex items-end md:items-center justify-center md:p-8"
+        className="fixed inset-0 z-[90] flex items-end md:items-center justify-center md:p-8 overscroll-contain"
         style={{ backgroundColor: 'rgba(27, 25, 22, 0.5)', zIndex: 90, ...modalFontStyle }}
       >
         {/* ═════════ DESKTOP EDITORIAL MODAL (>= 768px) ═════════ */}
@@ -239,32 +384,33 @@ export const ProjectDetailModal = ({
             </nav>
 
             {/* Right Content Scroll Pane */}
-            <div ref={desktopScrollRef} className="flex-1 min-w-0 overflow-y-auto project-modal-scroll">
-              <div className="max-w-[680px] px-14 pt-10 pb-16">
+            <div
+              ref={desktopScrollRef}
+              data-lenis-prevent
+              data-lenis-prevent-wheel
+              data-lenis-prevent-touch
+              className="flex-1 min-w-0 min-h-0 overflow-y-auto overscroll-contain project-modal-scroll"
+            >
+              <div className="max-w-[760px] px-10 pt-8 pb-16">
                 {activeSection === 0 && (
                   <div>
-                    <h2 className="m-0 text-[34px] leading-[1.15] font-semibold tracking-[-0.025em] text-[#1c1b19]">
+                    <h2 className="m-0 text-[34px] leading-[1.15] font-semibold tracking-[-0.025em] text-[#1c1b19] max-w-[600px]">
                       {dossier.tagline}
                     </h2>
-                    <p className="mt-[18px] mb-0 text-[17px] leading-[1.7] text-[#4a463f]">
+                    <p className="mt-[18px] mb-0 text-[17px] leading-[1.7] text-[#4a463f] max-w-[62ch]">
                       {dossier.summary}
                     </p>
 
-                    {visibleScreenshots.length > 0 && (
-                      <div className="mt-7 rounded-[14px] overflow-hidden border border-[#ebe5da] bg-[#f2eee6]">
-                        <img
-                          src={visibleScreenshots[0]}
-                          alt={dossier.name}
-                          onError={() =>
-                            setHiddenImages((prev) => ({
-                              ...prev,
-                              [visibleScreenshots[0]]: true,
-                            }))
-                          }
-                          className="w-full h-56 object-cover block"
-                        />
-                      </div>
-                    )}
+                    <ProjectScreenshotGallery
+                      screenshots={visibleScreenshots}
+                      projectName={dossier.name}
+                      activeIndex={activeImageIndex}
+                      onSelectIndex={setActiveImageIndex}
+                      onImageError={(src) =>
+                        setHiddenImages((prev) => ({ ...prev, [src]: true }))
+                      }
+                      onExpand={() => setIsImageZoomed(true)}
+                    />
 
                     <div className="mt-10 grid grid-cols-2 gap-8">
                       {dossier.columns.map((col) => (
@@ -537,7 +683,10 @@ export const ProjectDetailModal = ({
           {/* Single Continuous Scrollable Body */}
           <div
             ref={mobileScrollRef}
-            className="flex-1 min-h-0 overflow-y-auto px-5 pb-7 project-modal-scroll"
+            data-lenis-prevent
+            data-lenis-prevent-wheel
+            data-lenis-prevent-touch
+            className="flex-1 min-h-0 overflow-y-auto overscroll-contain touch-pan-y px-5 pb-7 project-modal-scroll"
           >
             <section id="m-overview" className="pt-6">
               <h2 className="m-0 text-[24px] leading-[1.2] font-semibold tracking-[-0.02em] text-[#1c1b19]">
@@ -547,21 +696,17 @@ export const ProjectDetailModal = ({
                 {dossier.summary}
               </p>
 
-              {visibleScreenshots.length > 0 && (
-                <div className="mt-5 rounded-[14px] overflow-hidden border border-[#ebe5da] bg-[#f2eee6]">
-                  <img
-                    src={visibleScreenshots[0]}
-                    alt={dossier.name}
-                    onError={() =>
-                      setHiddenImages((prev) => ({
-                        ...prev,
-                        [visibleScreenshots[0]]: true,
-                      }))
-                    }
-                    className="w-full h-44 object-cover block"
-                  />
-                </div>
-              )}
+              <ProjectScreenshotGallery
+                screenshots={visibleScreenshots}
+                projectName={dossier.name}
+                activeIndex={activeImageIndex}
+                onSelectIndex={setActiveImageIndex}
+                onImageError={(src) =>
+                  setHiddenImages((prev) => ({ ...prev, [src]: true }))
+                }
+                onExpand={() => setIsImageZoomed(true)}
+                compact
+              />
 
               {/* 2×2 Hairline Bento Facts Card */}
               <div className="mt-[22px] grid grid-cols-2 gap-px bg-[#ebe5da] border border-[#ebe5da] rounded-[14px] overflow-hidden">
@@ -732,6 +877,77 @@ export const ProjectDetailModal = ({
             </button>
           </div>
         </motion.section>
+
+        {/* ═════════ EXPANDED SCREENSHOT LIGHTBOX ═════════ */}
+        {isImageZoomed && visibleScreenshots.length > 0 && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${dossier.name} expanded preview`}
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsImageZoomed(false);
+            }}
+            className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-sm flex flex-col items-center justify-center p-4 md:p-10"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-[1200px] max-h-[86vh] flex flex-col items-center"
+            >
+              <div className="w-full flex items-center justify-between text-[#f4f1ea] mb-3 px-1">
+                <span className="text-[13.5px] font-medium">
+                  {dossier.name}
+                  {visibleScreenshots.length > 1
+                    ? ` · Screen ${Math.min(activeImageIndex, visibleScreenshots.length - 1) + 1} of ${visibleScreenshots.length}`
+                    : ''}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Close expanded preview"
+                  onClick={() => setIsImageZoomed(false)}
+                  className="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer transition-colors"
+                >
+                  <X size={16} strokeWidth={1.8} />
+                </button>
+              </div>
+
+              <div className="relative w-full rounded-[16px] overflow-hidden bg-[#181715] border border-white/15 flex items-center justify-center">
+                <img
+                  src={visibleScreenshots[Math.min(activeImageIndex, visibleScreenshots.length - 1)]}
+                  alt={`${dossier.name} zoomed preview`}
+                  className="max-w-full max-h-[78vh] w-auto h-auto object-contain block"
+                />
+
+                {visibleScreenshots.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      aria-label="Previous zoomed screenshot"
+                      onClick={() =>
+                        setActiveImageIndex(
+                          (idx) => (idx - 1 + visibleScreenshots.length) % visibleScreenshots.length,
+                        )
+                      }
+                      className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white border border-white/20 flex items-center justify-center cursor-pointer"
+                    >
+                      <ChevronLeft size={18} />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Next zoomed screenshot"
+                      onClick={() =>
+                        setActiveImageIndex((idx) => (idx + 1) % visibleScreenshots.length)
+                      }
+                      className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white border border-white/20 flex items-center justify-center cursor-pointer"
+                    >
+                      <ChevronRight size={18} />
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
       </motion.div>
     </AnimatePresence>
   );

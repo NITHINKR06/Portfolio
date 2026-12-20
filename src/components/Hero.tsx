@@ -542,7 +542,9 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
       loadClips().finally(() => {
         if (!destroyed) {
           threeRef.current.modelReady = true;
-          goRef.current?.('enter');
+          if (animStateRef.current.name === 'idle') {
+            goRef.current?.('enter');
+          }
         }
       });
     };
@@ -559,8 +561,12 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
           }
         } catch (_) {}
       }
-      threeRef.current.modelReady = true;
-      goRef.current?.('enter');
+      if (!destroyed) {
+        threeRef.current.modelReady = true;
+        if (animStateRef.current.name === 'idle') {
+          goRef.current?.('enter');
+        }
+      }
     };
     loadGlb();
 
@@ -942,8 +948,18 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
 
     animFrameId = requestAnimationFrame(renderLoop);
 
-    // Scroll parallax effect: hero drifts away as user scrolls into Scene Two
+    // Scroll parallax effect on desktop only: mobile stacks columns vertically, so vertical split drifts the portrait down
     const handleScroll = () => {
+      if (window.innerWidth < 768) {
+        if (leftColRef.current) {
+          leftColRef.current.style.transform = '';
+          leftColRef.current.style.opacity = '';
+        }
+        if (rightColRef.current) {
+          rightColRef.current.style.transform = '';
+        }
+        return;
+      }
       const p = Math.min(1, window.scrollY / window.innerHeight);
       if (leftColRef.current) {
         leftColRef.current.style.transform = `translateY(${-p * 90}px)`;
@@ -953,7 +969,9 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
         rightColRef.current.style.transform = `translateY(${p * 70}px) scale(${1 + p * 0.06})`;
       }
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
 
     return () => {
       destroyed = true;
@@ -961,6 +979,7 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
       cancelAnimationFrame(dustFrameId);
       ro.disconnect();
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
       renderer.dispose();
     };
   }, []);
@@ -1050,19 +1069,6 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
           align-self: end;
           height: 88%;
           will-change: transform;
-        }
-        @media (max-width: 760px) {
-          .theatrical-hero { height: auto; min-height: 100svh; }
-          .theatrical-hero .stagein {
-            grid-template-columns: minmax(0, 1fr);
-            padding: 96px 8vw 0;
-            gap: 28px;
-            height: auto;
-            min-height: 100svh;
-          }
-          .theatrical-hero .left { padding-top: 0; }
-          .theatrical-hero .right { height: 56svh; min-height: 380px; }
-          .theatrical-hero dl.spec-grid { grid-template-columns: repeat(2, minmax(0, auto)); }
         }
 
         .theatrical-hero .left .rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
@@ -1202,6 +1208,109 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
           mask-image:radial-gradient(circle at var(--x) var(--y),#000 calc(var(--r)*.72),transparent var(--r));filter:saturate(1.08)}
         .theatrical-hero.show-photo #col,
         .theatrical-hero.done #col{opacity:1}
+
+        @media (max-width: 767px) {
+          .theatrical-hero {
+            height: 100svh;
+            min-height: 620px;
+          }
+          .theatrical-hero .brand-nav {
+            padding: 16px 20px;
+          }
+          .theatrical-hero .stagein {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: auto 1fr;
+            padding: 76px 0 0;
+            gap: 0;
+            height: 100svh;
+            min-height: 620px;
+          }
+          .theatrical-hero .left {
+            padding: 0 18px;
+            align-self: start;
+            text-align: center;
+          }
+          .theatrical-hero h1,
+          .theatrical-hero h1.headline {
+            font-size: clamp(78px, 24.5vw, 118px) !important;
+            line-height: 0.8 !important;
+            letter-spacing: -0.02em !important;
+          }
+          .theatrical-hero h1 .line,
+          .theatrical-hero h1.headline .line {
+            text-align: center;
+          }
+          .theatrical-hero h1 .kr .ch,
+          .theatrical-hero h1.headline .kr .ch {
+            -webkit-text-stroke: 2px #141414;
+          }
+          .theatrical-hero .role-desc,
+          .theatrical-hero .cta-row,
+          .theatrical-hero dl.spec-grid > div:not(:first-child),
+          .theatrical-hero dl.spec-grid > div:first-child dt {
+            display: none;
+          }
+          .theatrical-hero dl.spec-grid {
+            display: flex;
+            justify-content: center;
+            margin-top: 14px;
+            width: 100%;
+          }
+          .theatrical-hero dl.spec-grid > div:first-child {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(20, 20, 20, 0.14);
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(8px);
+          }
+          .theatrical-hero dl.spec-grid dd {
+            margin: 0;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            line-height: 1.2;
+            color: #141414;
+            white-space: nowrap;
+          }
+          .theatrical-hero .right {
+            align-self: stretch;
+            width: 100%;
+            height: 100%;
+            min-height: 360px;
+            margin-top: -8px;
+          }
+          .theatrical-hero .beam {
+            left: 50%;
+            right: auto;
+            transform: translateX(-50%);
+            width: 130vw;
+          }
+          .theatrical-hero .ghost {
+            top: -2%;
+            left: 0;
+            right: 0;
+            font-size: clamp(200px, 60vw, 300px);
+          }
+          .theatrical-hero .arch {
+            left: 5%;
+            right: 5%;
+            height: 86%;
+          }
+          .theatrical-hero .dots {
+            width: 58%;
+            height: 62%;
+            bottom: 4%;
+          }
+          .theatrical-hero .frame img {
+            height: 100%;
+            width: auto;
+            max-width: 118%;
+          }
+        }
       `}</style>
 
       {/* Stage Floor — softly blends down into the #F4F1EA canvas */}
@@ -1418,7 +1527,7 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
         <button
           type="button"
           onClick={finalState}
-          className="ctrl absolute right-5 bottom-5 z-[25] inline-flex items-center min-h-[42px] px-5 rounded-full border border-[#141414]/20 bg-[#FFFFFF]/90 text-[#141414] text-xs font-mono tracking-wider backdrop-blur-md transition-all duration-300 hover:border-[#D93829] hover:-translate-y-0.5"
+          className="ctrl absolute right-4 top-3.5 md:top-auto md:right-5 md:bottom-5 z-[25] inline-flex items-center min-h-[36px] md:min-h-[42px] px-3.5 md:px-5 rounded-full border border-[#141414]/20 bg-[#FFFFFF]/90 text-[#141414] text-xs font-mono tracking-wider backdrop-blur-md transition-all duration-300 hover:border-[#D93829] hover:-translate-y-0.5"
         >
           Skip intro
         </button>
@@ -1426,7 +1535,7 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
         <button
           type="button"
           onClick={replayIntro}
-          className="ctrl absolute right-5 bottom-5 z-[25] inline-flex items-center min-h-[42px] px-5 rounded-full border border-[#141414]/20 bg-[#FFFFFF]/90 text-[#141414] text-xs font-mono tracking-wider backdrop-blur-md transition-all duration-300 hover:border-[#D93829] hover:-translate-y-0.5"
+          className="ctrl absolute right-4 top-3.5 md:top-auto md:right-5 md:bottom-5 z-[25] inline-flex items-center min-h-[36px] md:min-h-[42px] px-3.5 md:px-5 rounded-full border border-[#141414]/20 bg-[#FFFFFF]/90 text-[#141414] text-xs font-mono tracking-wider backdrop-blur-md transition-all duration-300 hover:border-[#D93829] hover:-translate-y-0.5"
         >
           ↺ Replay intro
         </button>

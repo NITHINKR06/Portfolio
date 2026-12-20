@@ -11,6 +11,7 @@ import {
   ExperienceScene,
   EducationScene,
   ProjectsScene,
+  ProjectsArchivePage,
   CertificationScene,
   ContactScene,
   NavMenu,
@@ -27,16 +28,36 @@ import { portfolioData, type Project } from './data';
 import { MobilePortfolio, useIsMobile } from './mobile';
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    if (hash) {
+      const scrollTarget = () => {
+        const el = document.querySelector(hash);
+        if (el) {
+          el.scrollIntoView({ behavior: 'auto', block: 'start' });
+          window.dispatchEvent(
+            new CustomEvent('lenis-scroll-to', {
+              detail: { target: hash, immediate: true, duration: 0 },
+            }),
+          );
+        }
+      };
+      const t1 = window.setTimeout(scrollTarget, 60);
+      const t2 = window.setTimeout(scrollTarget, 260);
+      return () => {
+        window.clearTimeout(t1);
+        window.clearTimeout(t2);
+      };
+    }
+
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     window.dispatchEvent(
       new CustomEvent('lenis-scroll-to', {
         detail: { target: 0, immediate: true, duration: 0 },
       }),
     );
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 }
@@ -278,6 +299,7 @@ function App() {
             <Routes>
               <Route path="/" element={<PortfolioHome onResumeClick={openResume} />} />
               <Route path="/resume" element={<PortfolioHome onResumeClick={openResume} />} />
+              <Route path="/projects" element={<ProjectsArchivePage />} />
               <Route path="/services" element={<Services />} />
             </Routes>
           </MenuStage>

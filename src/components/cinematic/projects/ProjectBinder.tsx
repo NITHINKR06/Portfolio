@@ -110,8 +110,8 @@ function KpiCount({ value, play }: { value: string; play: boolean }) {
       return;
     }
     const controls = animate(0, target, {
-      duration: 1.3,
-      delay: 0.35,
+      duration: 0.85,
+      delay: 0.08,
       ease: 'easeOut',
       onUpdate: (v) => setShown(v),
     });
@@ -277,12 +277,14 @@ export function ProjectBinder({
   const sheetCount = 2 * SLOT_COUNT + 2; // cover + (vellum + paper) * 6 physical spreads (5 projects + 1 blank spread) + archive page
 
   const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [turnedCount, setTurnedCount] = useState<number>(0);
   const [binderState, setBinderState] = useState<'closed' | 'open' | 'finished'>('closed');
 
   const animRef = useRef({
     currentT: 0,
     targetT: 0,
     lastActive: -1,
+    lastTurned: -1,
     lastState: '' as string,
     isDragging: false,
     dragStartX: 0,
@@ -379,6 +381,7 @@ export function ProjectBinder({
         progressBarRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
       }
 
+      let nextTurned = 0;
       for (let i = 0; i < sheetWindows.length; i++) {
         const el = sheetRefs.current[i];
         if (!el) continue;
@@ -389,12 +392,21 @@ export function ProjectBinder({
         const swinging = deg < -1.5 && deg > -178.5;
         const peak = swinging ? 1 - Math.abs(deg + 90) / 90 : 0;
 
+        if (flipped && i >= 2 && i <= 2 * N && i % 2 === 0) {
+          nextTurned++;
+        }
+
         // depth order: right stack = earlier on top, left stack = later on top; a turning sheet rides above both
         const baseZ = flipped ? (i + 1) * SHEET_Z : (sheetCount - i) * SHEET_Z;
         const z = baseZ;
         el.style.transform = `translateZ(calc(var(--k) * ${z.toFixed(2)})) rotateY(${deg.toFixed(2)}deg)`;
         el.style.setProperty('--sw', peak.toFixed(3));
         el.classList.toggle('is-f', flipped);
+      }
+
+      if (nextTurned !== animRef.current.lastTurned) {
+        animRef.current.lastTurned = nextTurned;
+        setTurnedCount(nextTurned);
       }
 
       const rawIdx = Math.round((t - STOP_OFFSET) / STOP_STEP);
@@ -830,7 +842,7 @@ export function ProjectBinder({
                               className="font-black uppercase leading-[0.82] tracking-[-0.03em] text-[#141414]"
                               style={{ fontFamily: "'Big Shoulders Display', Impact, sans-serif", fontSize: 'calc(230 * var(--k))' }}
                             >
-                              <KpiCount value={meta.kpi} play={activeIndex > idx || binderState === 'finished'} />
+                              <KpiCount value={meta.kpi} play={turnedCount > idx || binderState === 'finished'} />
                             </div>
                             <p className="mt-[calc(18*var(--k))] max-w-[34ch] font-mono text-[calc(23*var(--k))] leading-relaxed text-[#5E5A54]">
                               {meta.kpiLabel}

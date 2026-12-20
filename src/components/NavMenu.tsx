@@ -62,10 +62,12 @@ export function NavMenu({ onResumeClick }: NavMenuProps) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const onServices = pathname === '/services';
+  const onProjects = pathname === '/projects';
+  const onStandaloneRoute = onServices || onProjects;
 
   /* ── track active viewport section ── */
   useEffect(() => {
-    if (onServices) return;
+    if (onStandaloneRoute) return;
     const onScroll = () => {
       if (document.body.dataset.menu === 'open') return;
       const pos = window.scrollY + window.innerHeight * 0.35;
@@ -80,9 +82,13 @@ export function NavMenu({ onResumeClick }: NavMenuProps) {
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
-  }, [onServices]);
+  }, [onStandaloneRoute]);
 
-  const currentLabel = onServices ? 'Services' : (SECTION_TO_LABEL[section] ?? 'Start');
+  const currentLabel = onServices
+    ? 'Services'
+    : onProjects
+      ? 'Projects'
+      : (SECTION_TO_LABEL[section] ?? 'Start');
   const activeLabel = hovered ?? currentLabel;
   const activeItem = useMemo(
     () => ITEMS.find((i) => i.label === activeLabel) ?? ITEMS[0],
@@ -132,7 +138,7 @@ export function NavMenu({ onResumeClick }: NavMenuProps) {
       setOpen(false);
     }
     setTimeout(() => {
-      if (onServices) {
+      if (onStandaloneRoute) {
         navigate('/');
         return;
       }
@@ -151,7 +157,7 @@ export function NavMenu({ onResumeClick }: NavMenuProps) {
           else navigate(item.href);
           return;
         }
-        if (onServices) {
+        if (onStandaloneRoute) {
           navigate('/');
           setTimeout(() => scrollTo(item.href), 300);
           return;
@@ -159,7 +165,7 @@ export function NavMenu({ onResumeClick }: NavMenuProps) {
         scrollTo(item.href);
       }, 90);
     },
-    [emitToggle, navigate, onServices, pathname],
+    [emitToggle, navigate, onStandaloneRoute, pathname],
   );
 
   const servicesItem = ITEMS.find((i) => i.isRoute) ?? ITEMS[5];

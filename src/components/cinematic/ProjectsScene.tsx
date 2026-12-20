@@ -9,14 +9,13 @@
  * - Dual-face cotton paper project spreads (Visual + Details / Engineering Impact KPI)
  * - Smooth scroll-scrubbed, drag-to-flip, tab-jump, and full 21-project archive drawer
  */
-import { useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useCallback } from 'react';
 import { Layers } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { portfolioData } from '../../data';
 import type { Project } from '../../data';
 import { SectionTransition } from '../SectionTransition';
 import { ProjectBinder } from './projects/ProjectBinder';
-import { TerminalArchivePanel } from './train/TerminalArchivePanel';
 
 interface ProjectsSceneProps {
   onProjectClick: (project: Project) => void;
@@ -24,7 +23,11 @@ interface ProjectsSceneProps {
 
 export function ProjectsScene({ onProjectClick }: ProjectsSceneProps) {
   const allProjects = portfolioData.projects;
-  const [showTerminalArchive, setShowTerminalArchive] = useState<boolean>(false);
+  const navigate = useNavigate();
+
+  const handleOpenArchivePage = useCallback(() => {
+    navigate('/projects');
+  }, [navigate]);
 
   const handleSkipToCertifications = useCallback(() => {
     window.dispatchEvent(
@@ -75,49 +78,22 @@ export function ProjectsScene({ onProjectClick }: ProjectsSceneProps) {
 
         <button
           type="button"
-          onClick={() => setShowTerminalArchive((prev) => !prev)}
+          onClick={handleOpenArchivePage}
           className="self-start md:self-end inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[rgba(20,20,20,0.16)] bg-white/85 hover:bg-[#141414] hover:text-[#F4F1EA] text-[#141414] font-mono text-xs uppercase tracking-wider transition-colors"
         >
           <Layers size={14} className="text-[#D93829]" />
-          <span>{showTerminalArchive ? 'Back to 3D Binder' : `All Projects (${allProjects.length})`}</span>
+          <span>{`All Projects (${allProjects.length})`}</span>
         </button>
       </div>
 
-      {/* Main Content: 3D Ring-Binder Showcase OR Full Searchable 21-Project Archive */}
-      <AnimatePresence mode="wait">
-        {showTerminalArchive ? (
-          <motion.div
-            key="terminal-archive"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25 }}
-            className="w-full py-12 px-4 sm:px-8 lg:px-12"
-          >
-            <TerminalArchivePanel
-              projects={allProjects}
-              onProjectClick={onProjectClick}
-              onReturnToTrain={() => setShowTerminalArchive(false)}
-            />
-          </motion.div>
-        ) : (
-          <motion.div
-            key="ring-binder"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-          >
-            <ProjectBinder
-              projects={allProjects}
-              allCount={allProjects.length}
-              onProjectClick={onProjectClick}
-              onOpenArchive={() => setShowTerminalArchive(true)}
-              onSkipSection={handleSkipToCertifications}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Main Content: 3D Ring-Binder Showcase */}
+      <ProjectBinder
+        projects={allProjects}
+        allCount={allProjects.length}
+        onProjectClick={onProjectClick}
+        onOpenArchive={handleOpenArchivePage}
+        onSkipSection={handleSkipToCertifications}
+      />
 
       {/* Seamless organic wave transition out into Certification (#F4F1EA) */}
       <SectionTransition from="#ECE8DF" to="#F4F1EA" variant="wave" />

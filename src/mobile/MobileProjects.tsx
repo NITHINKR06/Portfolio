@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github, ArrowUpRight, Layers, ChevronDown } from 'lucide-react';
+import { ExternalLink, Github, Layers } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { portfolioData, type Project } from '../data';
 import { BinderProjectPlate } from '../components/cinematic/projects/ProjectBinderPlates';
 import { getBinderMeta } from '../components/cinematic/projects/binderMeta';
@@ -12,16 +13,12 @@ interface MobileProjectsProps {
 
 export function MobileProjects({ onProjectClick }: MobileProjectsProps) {
   const { projects } = portfolioData;
-  const flagshipProjects = projects.slice(0, 6);
-  const [viewMode, setViewMode] = useState<'dossier' | 'all'>('dossier');
+  const flagshipProjects = projects.slice(0, 5);
+  const navigate = useNavigate();
   const [activeIdx, setActiveIdx] = useState(0);
-  const [visibleCount, setVisibleCount] = useState(4);
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const activeProject = flagshipProjects[activeIdx] || flagshipProjects[0];
   const activeMeta = getBinderMeta(activeProject.id, activeIdx);
-  const visibleProjects = projects.slice(0, visibleCount);
-  const hasMore = visibleCount < projects.length;
 
   return (
     <section
@@ -34,7 +31,7 @@ export function MobileProjects({ onProjectClick }: MobileProjectsProps) {
           <div className="flex items-center gap-2 mb-2">
             <span className="w-2 h-2 rounded-full bg-[#D93829] animate-pulse" />
             <span className="font-mono text-xs uppercase tracking-widest text-[#5E5A54]">
-              CASE DOSSIER · 01–06
+              CASE DOSSIER · 01–05
             </span>
           </div>
           <h2
@@ -47,17 +44,16 @@ export function MobileProjects({ onProjectClick }: MobileProjectsProps) {
 
         <button
           type="button"
-          onClick={() => setViewMode((m) => (m === 'dossier' ? 'all' : 'dossier'))}
+          onClick={() => navigate('/projects')}
           className="mobile-touch-target px-3.5 py-1.5 rounded-full text-[11px] font-mono uppercase tracking-wider border border-[rgba(20,20,20,0.16)] bg-white text-[#141414] flex items-center gap-1.5"
         >
           <Layers size={12} className="text-[#D93829]" />
-          <span>{viewMode === 'dossier' ? `All (${projects.length})` : 'Dossier'}</span>
+          <span>{`All Projects (${projects.length})`}</span>
         </button>
       </div>
 
-      {viewMode === 'dossier' ? (
-        <div>
-          {/* Binder Tab Switcher */}
+      <div>
+        {/* Binder Tab Switcher */}
           <div className="flex gap-2 overflow-x-auto pb-3 mb-4 scrollbar-none mobile-horizontal-scroll">
             {flagshipProjects.map((proj, idx) => {
               const meta = getBinderMeta(proj.id, idx);
@@ -184,84 +180,7 @@ export function MobileProjects({ onProjectClick }: MobileProjectsProps) {
               </div>
             </motion.article>
           </AnimatePresence>
-        </div>
-      ) : (
-        /* Full 21-Project Progressive List */
-        <div className="space-y-4">
-          {visibleProjects.map((project) => {
-            const hasImage = project.thumbnail && !failedImages[project.id];
-            return (
-              <article
-                key={project.id}
-                className="mobile-card overflow-hidden bg-white border border-[rgba(20,20,20,0.1)] rounded-2xl shadow-sm p-5"
-              >
-                {hasImage && (
-                  <div className="relative w-full h-36 bg-[#ECE8DF] rounded-xl overflow-hidden mb-3">
-                    <img
-                      src={project.thumbnail}
-                      alt={project.title}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                      onError={() =>
-                        setFailedImages((prev) => ({ ...prev, [project.id]: true }))
-                      }
-                    />
-                  </div>
-                )}
-                <h3 className="font-heading font-bold text-lg text-[#141414] mb-1.5">
-                  {project.title}
-                </h3>
-                <p className="font-mono text-xs text-[#5E5A54] line-clamp-2 mb-3">
-                  {project.description}
-                </p>
-                <div className="flex items-center justify-between pt-2 border-t border-[rgba(20,20,20,0.08)]">
-                  <button
-                    type="button"
-                    onClick={() => onProjectClick(project)}
-                    className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#D93829]"
-                  >
-                    <span>Inspect Case</span>
-                    <ArrowUpRight size={13} />
-                  </button>
-                  <div className="flex gap-2">
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#5E5A54] hover:text-[#141414]"
-                      >
-                        <Github size={15} />
-                      </a>
-                    )}
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[#D93829]"
-                      >
-                        <ExternalLink size={15} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-
-          {hasMore && (
-            <button
-              type="button"
-              onClick={() => setVisibleCount((prev) => Math.min(prev + 4, projects.length))}
-              className="w-full py-3 rounded-xl border border-[rgba(20,20,20,0.16)] bg-white font-mono text-xs uppercase tracking-wider text-[#141414] flex items-center justify-center gap-2"
-            >
-              <span>Load More ({projects.length - visibleCount} remaining)</span>
-              <ChevronDown size={14} />
-            </button>
-          )}
-        </div>
-      )}
+      </div>
     </section>
   );
 }

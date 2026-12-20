@@ -677,7 +677,7 @@ public/NITHINKR06.webp
 public/NithinKR.pdf
 public/favicon.svg
 public/robots.txt
-public/images/og-portfolio-cover.png
+public/images/og-cover.png
 public/images/nmamit.webp
 public/images/dip_ujire.webp
 public/3d/Skeletal_Tree_FREE.obj

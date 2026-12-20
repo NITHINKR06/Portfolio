@@ -140,7 +140,7 @@ Animated_Portfolio/
 │   ├── NITHINKR06.webp          # Profile photo (WebP, target <150KB)
 │   ├── Nithin K R.pdf           # Resume PDF
 │   ├── certificate/             # Certification images (WebP)
-│   ├── images/                  # OG cover image (og-portfolio-cover.png)
+│   ├── images/                  # OG cover image (og-cover.png)
 │   ├── logos/                   # Tech SVG logos
 │   │   ├── react-original.svg
 │   │   ├── typescript-original.svg

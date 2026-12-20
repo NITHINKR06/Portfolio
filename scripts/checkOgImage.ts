@@ -4,11 +4,11 @@ import path from 'path';
 // Simple CI/local check to ensure the OG image exists where meta tags point.
 
 const projectRoot = process.cwd();
-const ogImagePath = path.join(projectRoot, 'public', 'images', 'og-portfolio-cover.png');
+const ogImagePath = path.join(projectRoot, 'public', 'images', 'og-cover.png');
 
 if (!fs.existsSync(ogImagePath)) {
   console.error(`❌ OG image missing: ${ogImagePath}`);
-  console.error('Create a 1200x630 hero screenshot and save it as public/images/og-portfolio-cover.png');
+  console.error('Create a 1200x630 hero screenshot and save it as public/images/og-cover.png');
   process.exit(1);
 }
 

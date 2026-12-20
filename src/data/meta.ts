@@ -5,7 +5,7 @@ export const __PORTFOLIO_META__ = (() => {
   return {
     author: _author,
     handle: _handle,
-    origin: 'https://github.com/NITHINKR06/Animated_Portfolio',
+    origin: 'https://github.com/NITHINKR06/Portfolio',
     version: '1.0.0',
   } as const;
 })();

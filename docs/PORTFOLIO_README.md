@@ -204,7 +204,7 @@ The scam detection capabilities have been expanded with multi-tier threat classi
 
 #### 8. 💼 Animated 3D Portfolio
 
-[![Repo](https://img.shields.io/badge/Repo-Animated__Portfolio-blue?style=flat-square&logo=github)](https://github.com/NITHINKR06/Animated_Portfolio) · [![Live](https://img.shields.io/badge/Live-nithinkr.vercel.app-00C7B7?style=flat-square&logo=vercel)](https://nithinkr.vercel.app) · `TypeScript 98.2%` · ⭐ 1
+[![Repo](https://img.shields.io/badge/Repo-Portfolio-blue?style=flat-square&logo=github)](https://github.com/NITHINKR06/Portfolio) · [![Live](https://img.shields.io/badge/Live-nithinkr.vercel.app-00C7B7?style=flat-square&logo=vercel)](https://nithinkr.vercel.app) · `TypeScript 98.2%` · ⭐ 1
 
 The Animated 3D Portfolio is a cutting-edge personal portfolio website that pushes the boundaries of modern web design through immersive 3D graphics and cinematic animation sequences. Built with 98.2% TypeScript, the site features a real-time WebGL particle system rendered via Three.js, where 5,000 particles are distributed across a spherical volume using trigonometric calculations (radius, theta, phi) and rendered with additive blending to create a glowing, cyberpunk-inspired backdrop. The particles follow a cyan-to-magenta color gradient that reinforces the neon aesthetic.
 

@@ -536,7 +536,7 @@ The Animated 3D Portfolio pushes the boundaries of modern web design through imm
 - Deployed on Vercel with continuous deployment
 - Three.js scene management with custom animation controllers`,
       technologies: ['TypeScript', 'React', 'Three.js', 'Framer Motion', 'Anime.js', 'Vite'],
-      githubUrl: 'https://github.com/NITHINKR06/Animated_Portfolio',
+      githubUrl: 'https://github.com/NITHINKR06/Portfolio',
       liveUrl: 'https://nithinkr.vercel.app',
       status: 'completed',
       priority: 'high',

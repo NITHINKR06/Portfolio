@@ -15,7 +15,7 @@
 **A modern, animated portfolio website built with React, Three.js, Framer Motion, and Anime.js featuring a VS Code–style project modal, orbital hero icons, bento about section, and premium scroll animations.**
 
 <!--
- [🌐 Live Demo](https://nithinkr.vercel.app) · [🐛 Report Bug](https://github.com/NITHINKR06/Animated_Portfolio/issues) · [💡 Request Feature](https://github.com/NITHINKR06/Animated_Portfolio/issues)
+ [🌐 Live Demo](https://nithinkr.vercel.app) · [🐛 Report Bug](https://github.com/NITHINKR06/Portfolio/issues) · [💡 Request Feature](https://github.com/NITHINKR06/Portfolio/issues)
 -->
 </div>
 
@@ -135,7 +135,7 @@ A cutting-edge portfolio website for **Nithin K R** — Full Stack Developer & C
 ## 📁 Project Structure
 
 ```
-Animated_Portfolio/
+Portfolio/
 ├── public/
 │   ├── NITHINKR06.webp          # Profile photo (WebP, target <150KB)
 │   ├── Nithin K R.pdf           # Resume PDF
@@ -218,8 +218,8 @@ Animated_Portfolio/
 
 ```bash
 # Clone
-git clone https://github.com/NITHINKR06/Animated_Portfolio.git
-cd Animated_Portfolio
+git clone https://github.com/NITHINKR06/Portfolio.git
+cd Portfolio
 
 # Install dependencies
 yarn install

@@ -118,7 +118,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         // ── Attribution banner injected into every compiled chunk ──
-        // DO NOT REMOVE — required by LICENSE (github.com/NITHINKR06/Animated_Portfolio)
+        // DO NOT REMOVE — required by LICENSE (github.com/NITHINKR06/Portfolio)
         banner: [
           '/*!',
           ' * Animated 3D Portfolio — Original design & code by Nithin K R',

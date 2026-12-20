@@ -267,13 +267,14 @@ export function ProjectBinder({
   const pointerRaf = useRef(0);
   const isMobile = useMedia('(max-width: 767px)');
 
-  const flagshipProjects = useMemo(() => projects.slice(0, 6), [projects]);
+  const SLOT_COUNT = 6;
+  const flagshipProjects = useMemo(() => projects.slice(0, 5), [projects]);
   const metas = useMemo(
     () => flagshipProjects.map((p, idx) => getBinderMeta(p.id, idx)),
     [flagshipProjects],
   );
   const N = flagshipProjects.length;
-  const sheetCount = 2 * N + 2; // cover + (vellum + paper) * N + archive page
+  const sheetCount = 2 * SLOT_COUNT + 2; // cover + (vellum + paper) * 6 physical spreads (5 projects + 1 blank spread) + archive page
 
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [binderState, setBinderState] = useState<'closed' | 'open' | 'finished'>('closed');
@@ -313,7 +314,7 @@ export function ProjectBinder({
     [N, scrollToUnit],
   );
 
-  const lastTurnEnd = STOP_OFFSET + (N - 1) * STOP_STEP + 0.05 + 0.78;
+  const lastTurnEnd = STOP_OFFSET + (SLOT_COUNT - 1) * STOP_STEP + 0.05 + 0.78;
   const closeTurnStart = lastTurnEnd + 0.22; // ~7.95
   const closeTurnEnd = closeTurnStart + 0.92; // ~8.87
 
@@ -321,7 +322,7 @@ export function ProjectBinder({
   const sheetWindows = useMemo(() => {
     const windows: { start: number; end: number }[] = [];
     windows.push({ start: 0.08, end: 0.96 });
-    for (let i = 0; i < N; i++) {
+    for (let i = 0; i < SLOT_COUNT; i++) {
       const vStart = i === 0 ? 0.54 : STOP_OFFSET + (i - 1) * STOP_STEP + 0.3;
       const vEnd = i === 0 ? 1.32 : STOP_OFFSET + i * STOP_STEP - 0.04;
       windows.push({ start: vStart, end: vEnd });
@@ -330,7 +331,7 @@ export function ProjectBinder({
     }
     windows.push({ start: closeTurnStart, end: closeTurnEnd });
     return windows;
-  }, [N, closeTurnStart, closeTurnEnd]);
+  }, [SLOT_COUNT, closeTurnStart, closeTurnEnd]);
 
   useEffect(() => {
     if (isMobile) return;
@@ -679,11 +680,41 @@ export function ProjectBinder({
                 </div>
               </div>
 
-              {/* SHEETS 1..2N — frosted vellum divider + cotton paper project page */}
-              {flagshipProjects.map((project, idx) => {
+              {/* SHEETS 1..2*SLOT_COUNT — frosted vellum divider + cotton paper page (5 projects + blank trailing pages) */}
+              {Array.from({ length: SLOT_COUNT }).map((_, idx) => {
+                const project = flagshipProjects[idx];
                 const meta = metas[idx];
                 const vi = 1 + idx * 2;
                 const pi = 2 + idx * 2;
+
+                if (!project || !meta) {
+                  return (
+                    <React.Fragment key={`blank-spread-${idx}`}>
+                      <div
+                        ref={(el) => {
+                          sheetRefs.current[vi] = el;
+                        }}
+                        className="rbk-sh rbk-paper rbk-vellum"
+                      >
+                        <span className="rbk-ss" />
+                        <div className="rbk-face rf1 rbk-vl rbk-holes" />
+                        <div className="rbk-face rb2 rbk-vl rbk-holes-left" />
+                      </div>
+
+                      <div
+                        ref={(el) => {
+                          sheetRefs.current[pi] = el;
+                        }}
+                        className="rbk-sh rbk-paper"
+                      >
+                        <span className="rbk-ss" />
+                        <div className="rbk-face rf1 rbk-pp rbk-holes" />
+                        <div className="rbk-face rb2 rbk-pp rbk-pp-back rbk-holes-left" />
+                      </div>
+                    </React.Fragment>
+                  );
+                }
+
                 return (
                   <React.Fragment key={project.id}>
                     <div

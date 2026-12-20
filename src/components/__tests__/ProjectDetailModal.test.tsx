@@ -2,6 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import { ProjectDetailModal } from '../ProjectDetailModal';
 import { portfolioData } from '../../data';
+import { buildProjectDossier } from '../project-modal';
 
 describe('ProjectDetailModal', () => {
   it('renders nothing when project is null', () => {
@@ -15,6 +16,7 @@ describe('ProjectDetailModal', () => {
     const onSelectProject = vi.fn();
     const onClose = vi.fn();
     const first = portfolioData.projects[0];
+    const dossier = buildProjectDossier(first);
 
     render(
       <ProjectDetailModal
@@ -25,7 +27,7 @@ describe('ProjectDetailModal', () => {
       />,
     );
 
-    expect(screen.getAllByText('CodeSentinel').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(dossier.name).length).toBeGreaterThanOrEqual(1);
     expect(
       screen.getAllByText(`Project 1 of ${portfolioData.projects.length}`).length,
     ).toBeGreaterThanOrEqual(1);

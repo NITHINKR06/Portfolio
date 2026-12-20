@@ -59,7 +59,7 @@ export function ProjectsScene({ onProjectClick }: ProjectsSceneProps) {
       <div className="max-w-6xl mx-auto px-6 md:px-16 pt-16 md:pt-24 pb-4 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
           <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#D93829] block mb-2">
-            CASE DOSSIER // 01 – 06
+            CASE DOSSIER // 01 – 05
           </span>
           <h2
             className="font-black text-5xl sm:text-7xl md:text-8xl tracking-[-0.02em] uppercase text-[#141414] leading-[0.86]"

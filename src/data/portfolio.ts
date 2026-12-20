@@ -208,23 +208,165 @@ export const portfolioData = {
 
   projects: [
     {
+      id: 'employment',
+      title: 'ProMarket - Scalable Services Marketplace',
+      description:
+        'Full-stack local services marketplace with horizontally scaled FastAPI replicas behind NGINX, atomic PostgreSQL time-slot locking, 3-node Patroni HA failover, Redis caching, Terraform IaC, and Prometheus/Grafana/Jaeger observability.',
+      details: `## Overview
+ProMarket is a horizontally scalable, fault-tolerant local services marketplace for India where customers discover verified professionals, book slots atomically without double-booking, pay via UPI QR, and leave reviews.
+
+## Key Features
+- **Booking Concurrency & Resilience**: Atomic \`TimeSlot\` row locking (\`FOR UPDATE\`), partial unique slot/idempotency indexes, \`Idempotency-Key\` support, and async circuit breakers (130+ automated tests)
+- **Horizontal Scaling & Caching**: NGINX \`least_conn\` load balancing across 3 FastAPI replicas with fail-open Redis read-through caching (184+ req/s benchmarked)
+- **Database High Availability**: 3-node PostgreSQL 16 cluster managed with Patroni + etcd behind HAProxy (RTO 29.5s, RPO 0 under primary failover)
+- **Full Observability & IaC**: Prometheus metrics, Grafana dashboards, Jaeger OTLP tracing, Alertmanager rules, and modular Terraform infrastructure
+
+## Technical Stack
+- **Frontend**: Next.js 15, React 19, Tailwind CSS
+- **Backend**: Python, FastAPI, SQLAlchemy, Redis, NGINX
+- **Database & Infra**: PostgreSQL 16 (Patroni + HAProxy), Docker, Terraform, Prometheus, Grafana, Jaeger`,
+      technologies: [
+        'FastAPI',
+        'Next.js',
+        'PostgreSQL',
+        'Redis',
+        'Docker',
+        'Terraform',
+        'Prometheus',
+        'Grafana',
+      ],
+      githubUrl: 'https://github.com/NITHINKR06/Employment',
+      liveUrl: 'https://emprev.vercel.app',
+      status: 'completed',
+      priority: 'high',
+      thumbnail: '/projects/Employment/preview.webp',
+      screenshots: ['/projects/Employment/preview.webp'],
+    },
+    {
+      id: 'trafficsense',
+      title: 'TrafficSense - Civic Traffic Intelligence Platform',
+      description:
+        'Privacy-first civic traffic intelligence and mobility platform with 50m geospatial clustering, a 6-level corroboration ladder, Gemini Vision hazard verification, OSRM detour routing, and zero-surveillance employer delay receipts.',
+      details: `## Overview
+TrafficSense replaces unverified traffic rumors and continuous GPS tracking with multi-source corroboration, multimodal Gemini Vision checks, deterministic delay math, proactive detour routing, and consent-guaranteed workplace delay receipts.
+
+## Key Features
+- **Six-Level Corroboration Ladder (L1–L6)**: Progresses from citizen report and 50m geospatial segment snapping through multi-source corroboration, speed-slowdown proof, Gemini Vision hazard verification, and civic authority confirmation
+- **Dynamic OSRM Detour Routing**: Interactive corridor map with 200m incident collision checks and detour alerts triggered only when time savings exceed 5 minutes
+- **Consent-Guaranteed Delay Receipts**: Cryptographically signed (Ed25519) workplace delay receipts shared without revealing GPS tracks or routes
+- **Civic Authority Analytics**: Longitudinal hotspot heatmaps, cause-mix breakdowns, and Row-Level Security across commuter, employer, and authority roles
+
+## Technical Stack
+- **Web App**: Next.js 16 (App Router, Turbopack), Tailwind CSS, Leaflet / MapLibre GL
+- **Mobile App**: React Native, Expo SDK 57, TypeScript
+- **Backend & Data**: PostgreSQL 17, PostGIS, Supabase (RLS & RPCs), OSRM, Google Gemini Vision`,
+      technologies: [
+        'Next.js',
+        'TypeScript',
+        'React Native',
+        'PostgreSQL',
+        'PostGIS',
+        'Supabase',
+        'Gemini Vision',
+        'OSRM',
+      ],
+      githubUrl: 'https://github.com/NITHINKR06/TrafficSense',
+      liveUrl: 'https://trafficsenseweb.vercel.app',
+      status: 'completed',
+      priority: 'high',
+      thumbnail: '/projects/TrafficSense/preview.webp',
+      screenshots: ['/projects/TrafficSense/preview.webp'],
+    },
+    {
+      id: 'droplink',
+      title: 'DropLink - PC & Mobile File Transfer',
+      description:
+        'Instant bidirectional file, text, and chat transfer between PC and mobile over LAN or the internet, powered by FastAPI WebSockets, chunked async uploads, path-traversal guards, and grouped ZIP downloads.',
+      details: `## Overview
+DropLink enables instant drag-and-drop, clipboard-paste (\`Ctrl+V\`), and mobile file/text sharing with zero login or pairing—anyone with the live session link sees shared files and downloads in one tap.
+
+## Key Features
+- **Bidirectional Real-Time Sync**: Live upload progress, instant text snippets, and file transfer updates broadcast over WebSockets
+- **Chunked Async Uploads**: Non-blocking chunked file ingestion supporting folders, multi-file batches, and grouped ZIP archive downloads
+- **Security & Resource Controls**: Path-traversal sanitization, configurable file-size ceilings, and automatic file expiry
+- **Observability & Fault Testing**: Prometheus metrics, Grafana/Alertmanager stack, Toxiproxy fault injection, and Locust load benchmarking
+
+## Technical Stack
+- **Frontend**: React, JavaScript, HTML, CSS
+- **Backend**: Python, FastAPI, Uvicorn, WebSockets
+- **Testing & Monitoring**: unittest, Jest, Locust, Toxiproxy, Prometheus, Grafana`,
+      technologies: [
+        'FastAPI',
+        'Python',
+        'React',
+        'WebSockets',
+        'JavaScript',
+        'Prometheus',
+        'Locust',
+      ],
+      githubUrl: 'https://github.com/NITHINKR06/droplink',
+      liveUrl: 'https://droplink-4i3f.onrender.com',
+      status: 'completed',
+      priority: 'high',
+      thumbnail: '/projects/droplink/preview.webp',
+      screenshots: ['/projects/droplink/preview.webp'],
+    },
+    {
+      id: 'walrus',
+      title: 'WALRUS - Cybersecurity & Digital Safety Platform',
+      description:
+        'Full-stack cybersecurity learning and scam protection platform with an AI scam analyzer (BART-large-MNLI + OCR), gamified learning modules, Time Machine scenarios, and localization in English, Hindi, and Kannada.',
+      details: `## Overview
+WALRUS (Web Application for Learning, Reporting, and Understanding Security) is an AI-powered, gamified, multilingual cybersecurity education and threat-detection platform built for India.
+
+## Key Features
+- **AI-Powered Scam Analyzer**: Evaluates suspicious SMS, URLs, emails, and screenshots (via Tesseract.js OCR) with confidence scores and plain-language warnings
+- **Gamified Learning**: Five progressive cybersecurity modules with quizzes, streaks, XP levels, and community leaderboards
+- **Time Machine**: Interactive scenarios across 2015, 2025, and 2035 showing how digital fraud evolves
+- **Multilingual & Hardened API**: Localized in English, Hindi (हिंदी), and Kannada (ಕನ್ನಡ), backed by 70+ Express REST endpoints, Firebase Auth, Helmet.js, and rate limiting
+
+## Technical Stack
+- **Frontend**: React 18.3, TypeScript 5.5, Vite 5.4
+- **Backend**: Node.js, Express.js 5.x, MongoDB, Mongoose, Firebase Auth
+- **AI & Security**: Hugging Face BART-large-MNLI, Tesseract.js OCR, Helmet.js, Cloudflare URL Scanner`,
+      technologies: [
+        'React',
+        'TypeScript',
+        'Node.js',
+        'Express.js',
+        'MongoDB',
+        'Firebase',
+        'Hugging Face',
+        'Tesseract.js',
+      ],
+      githubUrl: 'https://github.com/NITHINKR06/cyberawareness',
+      liveUrl: 'https://cyberawareness-frontend.onrender.com/analyzer',
+      status: 'completed',
+      priority: 'high',
+      thumbnail: '/projects/cyberawareness/preview.webp',
+      screenshots: [
+        '/projects/cyberawareness/preview.webp',
+        '/projects/cyberawareness/analyzer-suite.webp',
+      ],
+    },
+    {
       id: 'codesentinel',
       title: 'CodeSentinel - Full-Stack Security Analysis Platform',
       description:
-        'Built a scalable security platform that scans GitHub repos and live URLs using AST pattern scanning (12+ vuln types), multi-step vulnerability chain detection, and PoC exploit generation; containerized with Docker Compose for full product deployment.',
+        'Full-stack security platform that scans GitHub repos and live URLs using AST pattern scanning (12+ vuln types), chains vulnerabilities, generates working PoC exploits, and opens GitHub PRs with LLM-verified patches.',
       details: `## Overview
-CodeSentinel is a complete static-analysis and exploit-simulation platform built with Next.js, FastAPI, and Docker Compose. It automates vulnerability scanning, exploit generation, and AI-powered patch submission.
+CodeSentinel is a static-analysis, exploit-verification, and autonomous-remediation platform built with Next.js, FastAPI, Celery/Redis, and Docker Compose.
 
 ## Key Features
-- **AST Pattern Scanning**: Scans GitHub repositories and live URLs using AST-based pattern matching across 12+ vulnerability types
-- **Vulnerability Chaining**: Detects multi-step vulnerability chains and generates working Proof-of-Concept (PoC) exploits
-- **AI-Powered Patching**: Integrated LLM-powered (Groq/Ollama) patch generation with red-agent validation and automated GitHub Pull Request submission
-- **Attack Graph Dashboard**: Implements a live D3.js attack-graph dashboard to visualize threats and relationships in real-time
+- **AST Pattern Scanning**: Scans GitHub repositories and live URLs across 12+ vulnerability classes including SQLi, XSS, SSRF, and path traversal
+- **Vulnerability Chaining & PoC Verification**: Builds multi-step taint chains and executes proof-of-concept exploits in sandboxed containers to eliminate false positives
+- **Red-Validated LLM Patching**: Generates context-aware fixes via Groq/Ollama, re-attacks each patch with a red agent, and submits automated GitHub Pull Requests
+- **Live Attack Graph Dashboard**: Visualizes chains, findings, and remediation readiness with D3.js
 
 ## Technical Stack
-- **Frontend**: Next.js, React, Tailwind CSS, D3.js
-- **Backend**: Python, FastAPI, TypeScript, Docker Compose
-- **AI/ML**: Groq, Ollama, local LLM engineering`,
+- **Frontend**: Next.js, React, TypeScript, Tailwind CSS, D3.js
+- **Backend**: Python, FastAPI, Tree-sitter, NetworkX, Celery, Redis
+- **AI & Sandbox**: Groq, Ollama, LangChain, Docker Compose`,
       technologies: [
         'Next.js',
         'FastAPI',
@@ -238,610 +380,96 @@ CodeSentinel is a complete static-analysis and exploit-simulation platform built
       githubUrl: 'https://github.com/NITHINKR06/codesentinel',
       status: 'completed',
       priority: 'high',
-      thumbnail: '/projects/codesentinel-thumbnail.png',
+      thumbnail: '/projects/codesentinel/preview.webp',
+      screenshots: [
+        '/projects/codesentinel/preview.webp',
+        '/projects/codesentinel/red-team.webp',
+        '/projects/codesentinel/blue-team.webp',
+        '/projects/codesentinel/github.webp',
+      ],
     },
     {
       id: 'gitpulse',
       title: 'GitPulse - GitHub Developer Profile API',
       description:
-        'Built a scalable Spring Boot REST API that fetches and aggregates GitHub user stats (language analytics, stars, forks, top repos) with async processing via @Async + CompletableFuture and Redis caching (10-min TTL) to handle GitHub rate limits.',
+        'Scalable Spring Boot REST API that aggregates GitHub developer metrics, language analytics, stars, and top repositories using @Async + CompletableFuture concurrency and Redis caching (10-min TTL).',
       details: `## Overview
-GitPulse is a high-performance Spring Boot REST API that aggregates GitHub developer metrics across six distinct endpoints, designed to handle high-concurrency requests and manage rate-limiting constraints efficiently.
+GitPulse hits the GitHub REST API, aggregates developer analytics across six endpoints, and returns both structured JSON and visual profile cards without hitting GitHub rate limits.
 
 ## Key Features
-- **Asynchronous Concurrency**: Utilizes Spring's \`@Async\` and Java's \`CompletableFuture\` for fully non-blocking concurrent API calls to GitHub
-- **Redis Caching**: Implements Redis-based caching with a 10-minute Time-To-Live (TTL) to stay well within GitHub's rate limits and maintain fast response times
-- **Dynamic Frontend**: Surfaces results using responsive, dark-themed Thymeleaf profile cards
+- **Asynchronous Concurrency**: Uses Spring \`@Async\` and Java \`CompletableFuture\` for non-blocking parallel fetches
+- **Redis Caching**: 10-minute Redis cache TTL shields downstream GitHub API quotas under concurrent traffic
+- **Developer Card UI**: Renders repository stats, language breakdowns, and top repositories via Thymeleaf templates
 
 ## Technical Stack
-- **Backend Framework**: Java, Spring Boot, Spring Cache
-- **Caching & Storage**: Redis, Docker
-- **Frontend**: Thymeleaf, Tailwind CSS`,
+- **Backend**: Java 17, Spring Boot 3.5, Spring Cache
+- **Cache & Infra**: Redis, Docker Compose
+- **Frontend**: Thymeleaf, HTML, CSS`,
       technologies: ['Java', 'Spring Boot', 'Redis', 'Docker', 'Thymeleaf'],
       githubUrl: 'https://github.com/NITHINKR06/gitpulse',
       status: 'completed',
       priority: 'high',
-      thumbnail: '/projects/gitpulse-thumbnail.png',
-    },
-    {
-      id: 'walrus',
-      title: 'WALRUS - Cybersecurity & Digital Safety Platform',
-      description:
-        'Built a full-stack cybersecurity education platform with an AI-powered scam analyzer using Hugging Face NLP (BART-large-MNLI) to classify phishing URLs, emails, and phone numbers with confidence scoring.',
-      details: `## Overview
-WALRUS (Web Application for Learning, Reporting, and Understanding Security) is a comprehensive full-stack cybersecurity education and protection platform designed to tackle the growing digital safety challenges faced by users in India.
-
-## Key Features
-- **AI-Powered Scam Analysis**: Evaluates text messages, URLs, email content, and phone numbers in real-time using Hugging Face's NLP models (Facebook's BART-large-MNLI)
-- **Threat Classification**: Classifies threats as phishing, malware, fraud, or legitimate content with confidence scores and actionable recommendations
-- **Gamified Learning**: Five progressive cybersecurity modules where users earn points, climb leaderboards, and maintain daily learning streaks
-- **Time Machine**: Interactive historical scenarios spanning 2015 to 2035, teaching how digital fraud has evolved
-- **Multi-Language Support**: English, Hindi (हिंदी), and Kannada (ಕನ್ನಡ)
-- **Community Platform**: Users can report scams, participate in forums, and access admin-moderated safety content
-
-## Technical Stack
-- **Frontend**: React 18.3, TypeScript 5.5, Vite 5.4
-- **Backend**: Node.js, Express.js 5.x, MongoDB, Mongoose 8.x
-- **Auth**: Firebase Auth with Admin SDK
-- **Security**: Helmet.js, CORS policies, rate-limiting, express-slow-down middleware
-- **APIs**: Cloudflare URL Scanner, Google Safe Browsing, Whois lookup, Tesseract.js for OCR`,
-      technologies: [
-        'React',
-        'TypeScript',
-        'Node.js',
-        'Express.js',
-        'MongoDB',
-        'Firebase',
-        'Hugging Face',
-        'Vite',
-      ],
-      githubUrl: 'https://github.com/NITHINKR06/cyberawareness',
-      liveUrl: 'https://cyberawareness-iota.vercel.app',
-      status: 'completed',
-      priority: 'high',
-      thumbnail: '/projects/walrus/walrus-thumbnail.webp',
+      thumbnail: '/projects/gitpulse/preview.webp',
       screenshots: [
-        '/projects/walrus/walrus-thumbnail.webp',
-        '/projects/walrus/image.webp',
-        '/projects/walrus/image.webp',
+        '/projects/gitpulse/preview.webp',
+        '/projects/gitpulse/profile.webp',
       ],
     },
     {
       id: 'driftguard',
       title: 'DriftGuard - ML Network Intrusion Detection System',
       description:
-        'Designed an ensemble ML-based IDS combining Isolation Forest, Dense Autoencoder, and Bidirectional LSTM with weighted fusion, achieving ∼2,380 flows/sec throughput.',
+        'Ensemble ML-based Network Intrusion Detection System combining Isolation Forest, Dense Autoencoder, and Bidirectional LSTM with weighted fusion, achieving ~2,380 flows/sec throughput across shifting network environments.',
       details: `## Overview
-DriftGuard addresses one of the most persistent challenges in cybersecurity: the inability of ML models to generalize across different network environments. Most intrusion detection systems fail when deployed in networks different from where they were trained, but DriftGuard maintains robust performance across diverse environments.
+DriftGuard solves dataset shift in network intrusion detection by combining three complementary anomaly detectors and validating cross-environment generalization across CICIDS2017, UNSW-NB15, and UGR16v2noIRC.
 
 ## ML Architecture
-- **Isolation Forest**: Fast, unsupervised tree-based anomaly detection on high-dimensional network traffic data (contamination=0.1)
-- **Dense Autoencoder**: Symmetric architecture (77 → 50 → 25 → 50 → 77) trained exclusively on benign traffic samples, detecting anomalies through reconstruction error
-- **Bidirectional LSTM Autoencoder**: Captures temporal dependencies in network flows using window size of 10 timesteps
+- **Isolation Forest (0.3 weight)**: Fast tree-based anomaly detection on 77 normalized traffic features
+- **Dense Autoencoder (0.4 weight)**: Symmetric 77 → 50 → 25 → 50 → 77 reconstruction network trained on benign flows
+- **Bidirectional LSTM Autoencoder (0.3 weight)**: Sequence-window temporal anomaly detection
 
-## Scoring
-Risk scores computed via weighted ensemble fusion: 0.3 × Isolation Forest + 0.4 × Autoencoder + 0.3 × LSTM
-
-## Validation Datasets
-- **CICIDS2017**: Training dataset (academic network)
-- **UNSW-NB15**: Cross-dataset validation
-- **UGR16v2noIRC**: Real-world ISP traffic validation
-
-## Performance
-- Processing throughput of ~2,380 network flows per second with low latency
-- SHAP (SHapley Additive exPlanations) analysis provides interpretable explanations for each flagged flow
-
-## Future Enhancements
-- Zeek real-time inference integration
-- Automated MITRE ATT&CK technique mapping`,
-      technologies: ['Python', 'Jupyter Notebook', 'scikit-learn', 'TensorFlow', 'SHAP', 'LSTM'],
-      githubUrl: 'https://github.com/NITHINKR06/DriftGuard',
-      status: 'completed',
-      priority: 'high',
-      thumbnail: '/projects/driftguard-thumbnail.png',
-    },
-    {
-      id: 'haqms',
-      title: 'HAQMS - Healthcare Automated Queue Management System',
-      description:
-        'A high-concurrency patient flow and triage orchestration platform engineered with distributed WebSocket state distribution, dynamic wait-time forecasting, and automated token routing for emergency clinics.',
-      details: `## Overview
-HAQMS (Healthcare Automated Queue Management System) is an enterprise-grade hospital queue management and triage system built to streamline patient flow, eliminate outpatient department congestion, and provide real-time status updates across departments.
-
-## Key Architecture & Features
-- **Real-Time Distributed Queue Engine**: Non-blocking bidirectional synchronization with WebSockets and Redis Pub/Sub, delivering live updates across doctor consoles and patient displays with <50ms latency
-- **Dynamic Wait-Time Forecasting**: Predictive scheduling model calculating real-time delays based on specialty-specific consultation rates and emergency triage overrides
-- **Role-Based Access Control**: Strict access boundaries separating Superadmins, Department Specialists, Triage Nurses, and Public Display Kiosks
-- **Automated Slot Booking & Token Generation**: Digital token generation supporting mobile QR check-in and automated SMS/push queuing updates
+## Performance & Explainability
+- Sustained throughput of ~2,380 network flows per second with calibrated severity triage
+- SHAP (SHapley Additive exPlanations) per-flow feature attribution for analyst trust
 
 ## Technical Stack
-- **Frontend**: Next.js, React, Tailwind CSS, Lucide Icons, Socket.IO Client
-- **Backend**: Node.js, Express, TypeScript, Socket.IO, Redis
-- **Database**: PostgreSQL with Prisma ORM
-- **Containerization**: Docker Compose microservices architecture`,
-      technologies: ['Next.js', 'Node.js', 'PostgreSQL', 'Prisma', 'Socket.IO', 'Redis', 'Docker', 'TypeScript'],
-      githubUrl: 'https://github.com/NITHINKR06/HAQMS',
+- **ML & Core**: Python, scikit-learn, TensorFlow, Bidirectional LSTM, SHAP
+- **Validation**: CICIDS2017, UNSW-NB15, UGR16v2noIRC, Jupyter Notebook`,
+      technologies: ['Python', 'Jupyter Notebook', 'scikit-learn', 'TensorFlow', 'SHAP', 'LSTM'],
+      githubUrl: 'https://github.com/NITHINKR06/DriftGuard',
+      liveUrl: 'https://driftguard.vercel.app',
       status: 'completed',
       priority: 'high',
-      thumbnail: '/projects/walrus/walrus-thumbnail.webp',
+      thumbnail: '/projects/DriftGuard/preview.webp',
+      screenshots: ['/projects/DriftGuard/preview.webp'],
     },
     {
       id: 'chc-secure',
       title: 'CHC Secure File Management System',
       description:
-        'A blockchain-integrated file encryption platform built around a custom Contextual Hash Chain (CHC) cryptographic algorithm with forward security by design and immutable audit trails.',
+        'Blockchain-integrated encrypted file vault built around a custom Contextual Hash Chain (CHC) algorithm with HMAC-SHA256 forward security, per-user wrapped seeds, and an immutable audit trail.',
       details: `## Overview
-The CHC Secure File Management System is a blockchain-integrated file encryption platform built around a custom cryptographic algorithm called the Contextual Hash Chain (CHC).
+The CHC Secure File Management System binds each encrypted file to blockchain state using a custom Contextual Hash Chain (CHC) algorithm so compromising one file never compromises any other.
 
 ## Key Innovation
-Unlike traditional encryption where a single key protects all files, CHC derives a unique encryption seed for each file by combining the user's master secret with blockchain context (latest block hash, timestamp, and file identifier) through HMAC-SHA256.
-
-## Encryption Details
-- **Chained Block Cipher**: Each block's encryption state depends on the previous block's ciphertext through SHA-256 hash chaining
-- **Forward Security**: Even if a single file's encryption is compromised, no other files are affected
-- **Variable-Length Keystream**: Expands 256-bit key state into variable-length keystream using counter-mode SHA-256 blocks
-- **Per-User Access**: Wraps each file's encryption seed individually for each authorized user
-
-## Audit Trail
-An immutable blockchain audit trail records all file operations — uploads, downloads, access grants, and revocations — as SHA-256-chained blocks, creating a tamper-proof log.
+- **Contextual Hash Chain (CHC)**: Combines master secret, block hash, timestamp, and file ID via HMAC-SHA256
+- **Forward Security**: Chained ciphertext state isolates key exposure to a single asset
+- **Per-User Key Wrapping & Audit Trail**: Individual Fernet-wrapped seeds and an immutable SHA-256 blockchain audit log
 
 ## Architecture
-- **Frontend**: TypeScript
-- **Encryption Core**: Python
-- **Storage**: Encrypted files stored off-chain on Firestore
-- **Metadata**: Wrapped keys and blockchain records maintained separately`,
-      technologies: ['Python', 'TypeScript', 'Firebase', 'HMAC-SHA256', 'Blockchain'],
+- **Frontend**: React, TypeScript, Tailwind CSS
+- **Encryption & Backend**: Python, Flask, PBKDF2-SHA256, HMAC-SHA256
+- **Storage**: Firebase Firestore off-chain ciphertext and metadata`,
+      technologies: ['Python', 'Flask', 'TypeScript', 'React', 'Firebase', 'HMAC-SHA256', 'Blockchain'],
       githubUrl: 'https://github.com/NITHINKR06/chc-secure-file-system',
+      liveUrl: 'https://chc-secure-file-system.vercel.app',
       status: 'completed',
       priority: 'high',
-    },
-    {
-      id: 'packet-defender',
-      title: 'Packet Defender - Cyber Defense Simulation',
-      description:
-        'A comprehensive Pygame-based cyber defense simulation that gamifies defending a network infrastructure against escalating waves of cyberattacks with real-time visualization.',
-      details: `## Overview
-Packet Defender is a comprehensive Pygame-based cyber defense simulation that gamifies the experience of defending a network infrastructure against escalating waves of cyberattacks.
-
-## Attack Waves
-1. **Wave 1**: Reconnaissance via Port Scans
-2. **Wave 2**: Initial Assault with SYN Floods
-3. **Wave 3**: Coordinated DDoS Attacks
-4. **Wave 4**: Advanced Threats (Slowloris, DNS Amplification)
-5. **Wave 5**: Final Siege with multi-vector attacks
-
-## Attack Types
-Seven distinct attack types modeled: DDoS, SYN Flood, Port Scanning, Brute Force, Ping Flood (ICMP), Slowloris, and DNS Amplification — each with realistic packet generation including authentic headers, protocols, and payloads.
-
-## Defense Modes
-- **Manual Defense**: Click individual malicious packets to block them
-- **Auto-Defense Mode**: AI-powered automated threat blocking system
-- **Power-ups**: "Block All Threats", "Heal Network", "Clear Screen"
-
-## Visualization
-- Complete network topology: Router → Firewall → Server → Workstations
-- Color-coded threat levels (Safe, Suspicious, Malicious, Critical)
-- Live statistics dashboard
-- Cyberpunk-themed design with glassmorphism effects and particle animations
-- Comprehensive logging with timestamps and exportable reports`,
-      technologies: ['Python', 'Pygame'],
-      githubUrl: 'https://github.com/NITHINKR06/cyb-eh',
-      status: 'completed',
-      priority: 'medium',
-    },
-    {
-      id: 'cyber-defense-game',
-      title: 'Real-Time Cyber Defense Game',
-      description:
-        'A Python Pygame project that integrates directly with Linux iptables firewall to apply real network security rules during gameplay, bridging cybersecurity simulation and actual system-level firewall management.',
-      details: `## Overview
-The Real-Time Cyber Defense Game bridges the gap between cybersecurity simulation and actual system-level firewall management. Unlike purely visual simulations, this game integrates directly with the Linux iptables firewall to apply real network security rules during gameplay.
-
-## Key Features
-- **Real Firewall Integration**: When a player clicks on a hostile packet, the game executes \`iptables -A INPUT -s <IP> -j DROP\`, genuinely blocking that IP at the kernel level
-- **Health System**: Network core health decreases when hostile packets breach defenses
-- **Visual Identification**: Hostile packets glow red, safe packets glow blue
-- **Randomized Threats**: Packets spawn with randomized IP addresses, speeds (1.5–4.0 units), and threat classifications
-
-## Cross-Platform Support
-- Kali Linux (native)
-- Windows
-- VirtualBox for isolated testing environments
-
-## Educational Value
-Designed as an effective educational tool for cybersecurity students and professionals who want to practice threat identification in an engaging, hands-on manner.`,
-      technologies: ['Python', 'Pygame', 'iptables', 'Kali Linux'],
-      githubUrl: 'https://github.com/NITHINKR06/cybgame',
-      status: 'completed',
-      priority: 'medium',
-    },
-    {
-      id: 'ctf-dashboard',
-      title: 'CTF Dashboard',
-      description:
-        'A Capture The Flag competition platform with real-time leaderboards, challenge management, and a complete admin panel for organizing cybersecurity competitions.',
-      details: `## Overview
-The CTF Dashboard is a Capture The Flag competition platform built with TypeScript and powered by a Firebase backend, designed to host and manage cybersecurity challenge competitions.
-
-## Player Features
-- Browse available challenges organized by category
-- Submit flags for verification
-- Track scores and monitor ranking on a live leaderboard
-- Real-time updates as other participants solve challenges
-
-## Admin Panel
-- Full challenge lifecycle management
-- Create challenges with descriptions, difficulty levels, point values, and flags
-- Monitor submission attempts and success rates
-- View analytics on challenge completion patterns
-- Manage active competitions
-
-## Technical Details
-- **Database**: Firebase Firestore for real-time data synchronization
-- **Auth**: Firebase Authentication with Firestore Security Rules
-- **Deployment**: Vercel for frontend
-- Supports multiple challenge categories
-- Easily customizable themes and challenge types`,
-      technologies: ['TypeScript', 'Firebase', 'Firestore', 'Vercel'],
-      githubUrl: 'https://github.com/NITHINKR06/ctf',
-      status: 'completed',
-      priority: 'medium',
-    },
-    {
-      id: 'cyberwalrus',
-      title: 'CyberWalrus - WALRUS v2',
-      description:
-        'The next-generation evolution of the WALRUS cybersecurity platform with enhanced gamification, multi-tier threat classification, and expanded AI-powered scam detection capabilities.',
-      details: `## Overview
-CyberWalrus is the next-generation evolution of the WALRUS cybersecurity platform, representing a significant architectural and feature upgrade from the original.
-
-## Enhanced Features
-- **Points & Levels Progression**: Users earn points for completing security modules, reporting threats, and participating in community activities
-- **Achievement System**: Unlock achievements as you advance through defined skill levels
-- **Multi-Tier Threat Classification**: Granular levels (low, medium, high, critical) with detailed actionable insights for each severity tier
-- **Expanded AI Integration**: Hugging Face API for NLP-based content classification + Google Safe Browsing API for URL reputation checking
-
-## Architecture
-- **Mobile-First Design**: Responsive approach ensuring accessibility across devices
-- **Improved API Integration**: Clean separation between presentation layer and security analysis backends
-- **TypeScript Codebase**: Entirely built in TypeScript with structured project organization following modern frontend conventions`,
-      technologies: ['TypeScript', 'Hugging Face', 'Google Safe Browsing API', 'React'],
-      githubUrl: 'https://github.com/NITHINKR06/cyberwalrus',
-      status: 'completed',
-      priority: 'medium',
-    },
-    {
-      id: 'animated-portfolio',
-      title: 'Animated 3D Portfolio',
-      description:
-        'A cutting-edge personal portfolio website with immersive 3D graphics, cinematic animations, WebGL particle systems via Three.js, and a cyberpunk-inspired design philosophy.',
-      details: `## Overview
-The Animated 3D Portfolio pushes the boundaries of modern web design through immersive 3D graphics and cinematic animation sequences.
-
-## Key Features
-- **WebGL Particle System**: 5,000 particles distributed across a spherical volume using trigonometric calculations, rendered with additive blending
-- **Cyan-to-Magenta Color Gradient**: Reinforces the neon cyberpunk aesthetic
-- **Framer Motion 12+**: Page transitions and component-level animations
-- **Anime.js 4+**: Complex keyframe-based animations for micro-interactions and loading sequences
-
-## Design Philosophy
-- Cyberpunk neon-themed dark mode
-- Glassmorphism panels (backdrop-filter with blur and semi-transparent backgrounds)
-- Dynamic hover effects responsive to user interaction
-- Fully responsive across all device sizes
-
-## Technical Details
-- Built with 98.2% TypeScript
-- Strict TypeScript codebase with custom type definitions
-- Deployed on Vercel with continuous deployment
-- Three.js scene management with custom animation controllers`,
-      technologies: ['TypeScript', 'React', 'Three.js', 'Framer Motion', 'Anime.js', 'Vite'],
-      githubUrl: 'https://github.com/NITHINKR06/Portfolio',
-      liveUrl: 'https://nithinkr.vercel.app',
-      status: 'completed',
-      priority: 'high',
-    },
-    {
-      id: 'kaleido',
-      title: 'Kaleido - AI Poster & Carousel Generator',
-      description:
-        'An AI-powered design automation tool that transforms images and intent descriptions into professional-quality posters and multi-slide carousels using GPT-4o Vision.',
-      details: `## Overview
-Kaleido transforms images and intent descriptions into professional-quality posters and multi-slide carousels through a full AI pipeline.
-
-## AI Pipeline
-1. User uploads an image and describes their intent (e.g., "promotion for a music festival")
-2. GPT-4o Vision analyzes the visual content to extract dominant color palette, classify mood, and generate tailored marketing copy
-3. Headless Puppeteer renders CSS-based layouts into high-resolution webp files
-
-## Key Features
-- **Adaptive Learning System**: Remembers each user's design preferences over time
-- **Style Preferences**: Adjusts between neon/bold aesthetics or pastel/minimal styles
-- **Multiple Formats**: Single poster and multi-slide carousel outputs
-- **Pixel-Perfect Output**: Suitable for print and digital distribution
-
-## Architecture
-- **Frontend**: Next.js for the user interface
-- **Backend**: Python FastAPI for AI inference pipeline, image processing, and rendering orchestration
-- **Database**: Supabase with PostgreSQL for user profiles, design history, and adaptive preference storage
-- **API Design**: RESTful conventions with typed Pydantic models for request/response validation`,
-      technologies: [
-        'Next.js',
-        'Python',
-        'FastAPI',
-        'GPT-4o Vision',
-        'Supabase',
-        'PostgreSQL',
-        'Puppeteer',
+      thumbnail: '/projects/chc-secure-file-system/preview.webp',
+      screenshots: [
+        '/projects/chc-secure-file-system/preview.webp',
+        '/projects/chc/flowchart.webp',
       ],
-      githubUrl: 'https://github.com/NITHINKR06/Kaleido',
-      status: 'completed',
-      priority: 'high',
-    },
-    {
-      id: 'airtable',
-      title: 'Airtable - Dynamic Form Builder',
-      description:
-        'A full-stack dynamic form builder with deep Airtable integration, OAuth-based authentication, conditional logic, and complete form lifecycle management.',
-      details: `## Overview
-The Airtable Dynamic Form Builder allows users to create, manage, and deploy custom forms with deep Airtable integration.
-
-## Key Features
-- **OAuth-based Authentication**: Connect forms directly to Airtable bases for automated data synchronization
-- **Rich Field Types**: Support for a comprehensive set of Airtable field types
-- **Conditional Logic**: Show, hide, or modify fields based on user responses using customizable operators and logic combinators
-- **Complete Lifecycle**: Dashboard, visual form editor, live preview, and response viewer
-
-## API Endpoints
-1. **Authentication**: User registration, login, token management
-2. **Forms**: CRUD operations, field configuration
-3. **Airtable**: OAuth flow, base synchronization, field mapping
-4. **Webhooks**: External service triggers on form submission
-
-## Data Models
-- **User**: Profile and authentication data
-- **Form**: Field configurations with nested conditional logic rules
-- **Response**: Submissions with webhook payloads
-
-## Deployment
-- Frontend on Vercel
-- Backend on Render/Railway`,
-      technologies: ['JavaScript', 'Airtable API', 'OAuth', 'Vercel'],
-      githubUrl: 'https://github.com/NITHINKR06/Airtable',
-      liveUrl: 'https://airtabledynamicform.vercel.app',
-      status: 'completed',
-      priority: 'medium',
-    },
-    {
-      id: 'intapp',
-      title: 'IntApp (callus) - Short-Form Video App',
-      description:
-        'A full-stack short-form video application with end-to-end type safety via tRPC, Docker containerization, and AWS S3 video storage.',
-      details: `## Overview
-IntApp is a full-stack short-form video application built with modern TypeScript tooling and enterprise-grade architecture.
-
-## Key Features
-- **End-to-End Type Safety**: tRPC (TypeScript Remote Procedure Call) ensures API changes are automatically reflected in the frontend at compile time
-- **Docker Containerized**: docker-compose configuration for local development with database migration scripts
-- **Video Storage**: AWS S3 with built-in local storage fallback for development environments
-- **Complete Feature Set**: User auth, profile management, video upload, feed generation, likes, comments, follows, and content discovery
-
-## Architecture
-- **API Layer**: tRPC routers for type-safe API definitions
-- **External Integrations**: REST API routes for third-party services
-- **Database**: Well-documented Entity Relationship Diagram
-- **Modular Structure**: Clearly separated concerns with comprehensive documentation`,
-      technologies: ['TypeScript', 'tRPC', 'Docker', 'AWS S3', 'Node.js'],
-      githubUrl: 'https://github.com/NITHINKR06/callus',
-      status: 'completed',
-      priority: 'medium',
-    },
-    {
-      id: 'globlebites',
-      title: 'GlobleBites - Food Delivery Backend',
-      description:
-        'A production-ready RESTful API backend for a food delivery platform with JWT authentication, bcrypt password hashing, role-based access control, and Nodemailer integration.',
-      details: `## Overview
-GlobleBites is a production-ready RESTful API backend for a food delivery platform, built with Node.js, Express.js, and MongoDB.
-
-## Authentication & Security
-- **Password Hashing**: bcryptjs with 12 salt rounds
-- **JWT Sessions**: 7-day expiration, signed with server-side secret
-- **Role-Based Access Control**: Supports user, admin, and delivery roles
-- **Rate Limiting**: Middleware to prevent API abuse
-- **CORS**: Cross-origin request configuration
-
-## API Features
-- RESTful conventions with Express.js routing
-- Complete user profiles (name, email, location, role-based permissions)
-- Nodemailer integration for order confirmations, account verification, and password resets
-
-## Data Layer
-- MongoDB with Mongoose for schema validation
-- Separated route definitions, controller logic, middleware functions, and model schemas`,
-      technologies: ['JavaScript', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'Nodemailer'],
-      githubUrl: 'https://github.com/NITHINKR06/GlobleBites',
-      status: 'completed',
-      priority: 'medium',
-    },
-    {
-      id: 'wellness',
-      title: 'Wellness - PPD Risk Assessment',
-      description:
-        'A full-stack healthcare application for assessing postpartum depression risk through a comprehensive multi-factor evaluation system targeting new mothers and healthcare professionals.',
-      details: `## Overview
-Wellness is a full-stack healthcare application designed to assess postpartum depression (PPD) risk through a comprehensive multi-factor evaluation system.
-
-## Target Users
-- **New Mothers & Expecting Parents**: Self-assess risk levels with accessible, non-clinical language
-- **Healthcare Professionals**: Detailed factor-by-factor breakdowns for nuanced clinical discussions
-
-## Risk Assessment Engine
-- Evaluates multiple clinical risk factors: personal history of depression, pregnancy-related complications, support system strength, sleep patterns, and emotional wellbeing
-- Weighted scoring algorithm mapping individual answers to risk factor contributions
-- Aggregates into overall risk level (low, moderate, high) with personalized recommendations
-
-## Technical Stack
-- **Frontend**: React for responsive single-page application
-- **Backend**: Node.js with Express.js RESTful API endpoints
-- **Privacy**: Strict data handling protocols with prominent medical disclaimers
-- **Note**: Intended as a screening aid, not a clinical diagnosis tool`,
-      technologies: ['JavaScript', 'React', 'Node.js', 'Express.js'],
-      githubUrl: 'https://github.com/NITHINKR06/wellness',
-      status: 'completed',
-      priority: 'medium',
-    },
-    {
-      id: 'orbital-note',
-      title: 'Orbital-Note',
-      description:
-        'A creative notes application with a unique orbital layout system where notes are arranged in a circular pattern, featuring full CRUD operations, custom colors, and smooth animations.',
-      details: `## Overview
-Orbital-Note reimagines how users interact with their notes through a unique orbital layout system.
-
-## Key Features
-- **Orbital Layout**: Notes arranged in a circular pattern around a central point on desktop — a visually distinctive, spatially intuitive alternative to traditional lists or grids
-- **Full CRUD Operations**: Create, edit, delete, and search through notes by title or content
-- **Custom Colors**: Assign colors to notes for visual categorization
-- **LocalStorage Persistence**: Data survives page refreshes without requiring a backend
-- **Responsive Design**: Orbital layout on desktop, mobile-optimized view on smaller screens
-
-## Technical Stack
-- **Framework**: Next.js for server-side rendering and optimized performance
-- **UI Primitives**: Radix UI for accessible, WCAG-compliant components
-- **Animations**: Framer Motion for smooth creation, deletion, and layout transitions
-- **Styling**: Tailwind CSS
-- **Language**: TypeScript`,
-      technologies: ['TypeScript', 'Next.js', 'Radix UI', 'Framer Motion', 'Tailwind CSS'],
-      githubUrl: 'https://github.com/NITHINKR06/Orbital-Note',
-      liveUrl: 'https://orbital-note.vercel.app',
-      status: 'completed',
-      priority: 'medium',
-    },
-    {
-      id: 'modx',
-      title: 'MODX Innovation Hub',
-      description:
-        'A web-based innovation management platform for team collaboration and project tracking with security-hardened architecture, activity logging, and Cloudinary media integration.',
-      details: `## Overview
-MODX Innovation Hub is a web-based innovation management platform designed for team collaboration and project tracking.
-
-## Security Features
-- Comprehensive Firestore security rules
-- Helmet.js middleware for HTTP header hardening
-- CORS configuration
-- Client-side input validation
-
-## Key Features
-- **Admin Dashboard**: Centralized view of platform activity with timestamped activity logging
-- **Project Management**: Complete workflows for creating, updating, and managing innovation projects
-- **Moderation Tools**: User management and activity analytics for administrators
-- **Media Uploads**: Cloudinary integration with client-side validation for file type and size constraints
-- **Authentication**: Firebase Auth with rememberMe functionality
-- **Real-Time Data**: Firestore for real-time data persistence
-
-## Deployment
-Deployed on Vercel at modxbeta.vercel.app with component-based architecture and responsive design patterns.`,
-      technologies: ['TypeScript', 'React', 'Firebase', 'Firestore', 'Cloudinary', 'Helmet.js'],
-      githubUrl: 'https://github.com/NITHINKR06/modx',
-      liveUrl: 'https://modxbeta.vercel.app',
-      status: 'completed',
-      priority: 'medium',
-    },
-    {
-      id: 'admin-dashboard',
-      title: 'AdminDashboard - Recipe Manager',
-      description:
-        'A web-based content management system for recipe administration with structured project layout, clear separation of concerns, and modern frontend development conventions.',
-      details: `## Overview
-The Recipe Admin Dashboard is a web-based content management system designed for recipe administration.
-
-## Key Features
-- Structured project layout with clear separation between components, services, and data layers
-- Organized interface for managing recipe collections
-- Creation, editing, categorization, and publishing workflows
-- Complete setup instructions and technology documentation
-- Well-defined project structure following modern frontend development conventions
-
-## Deployment
-Built with JavaScript and deployed on Vercel with deployment automation.`,
-      technologies: ['JavaScript', 'Vercel'],
-      githubUrl: 'https://github.com/NITHINKR06/AdminDashboard',
-      liveUrl: 'https://admin-dashboard-ashen-iota-56.vercel.app',
-      status: 'completed',
-      priority: 'low',
-    },
-    {
-      id: 'among-us-game',
-      title: 'Among Us Game',
-      description:
-        'A web-based multiplayer imposter detection game inspired by Among Us, featuring social deduction mechanics with discussion, accusation, and voting rounds, built with TypeScript.',
-      details: `## Overview
-The Among Us Game is a web-based multiplayer imposter detection game inspired by the popular Among Us franchise.
-
-## Key Features
-- Social deduction mechanics for identifying hidden imposters
-- Rounds of discussion, accusation, and voting
-- Determine which players are trustworthy and which are sabotaging the group
-- Type-safe game logic, state management, and UI rendering across different browser environments
-
-## Technical Details
-- Built entirely with TypeScript for reliable multiplayer interaction
-- Deployed on Vercel at whoimposter.vercel.app`,
-      technologies: ['TypeScript', 'Vercel'],
-      githubUrl: 'https://github.com/NITHINKR06/among-us-game',
-      liveUrl: 'https://whoimposter.vercel.app',
-      status: 'completed',
-      priority: 'low',
-    },
-    {
-      id: 'csi-nmamit',
-      title: 'CSI NMAMIT Website v2.0',
-      description:
-        'A complete redesign of the official CSI student chapter website with Firebase Auth, role-based access (3 tiers), event management, Razorpay payments, and membership certificate generation.',
-      details: `## Overview
-A complete redesign and rebuild of the official website for the Computer Society of India (CSI) student chapter at NMAM Institute of Technology, serving as a central hub for 500+ members.
-
-## Authentication & Roles
-- Firebase Auth with Google OAuth sign-in
-- Automatic role detection based on email domains
-- Three access tiers: Regular Members, Core Members (enhanced permissions), Admin users (full access)
-- Secure session management and state persistence
-
-## Event Management
-- Category-based browsing with advanced filtering (year, type, category)
-- Real-time search and user registration
-- Admin CRUD operations for event creation and management
-- Image gallery with lightbox functionality
-
-## Membership & Payments
-- Multiple plans: Annual, Semester, and Core Member
-- Integrated Razorpay payment gateway (cards, UPI, net banking)
-- Backend payment verification with transaction tracking
-- Rate limiting to prevent abuse
-- Downloadable membership certificate generation
-
-## User Profiles
-- Academic details, contact information, bios, and membership status
-- Profile completion tracking via modal prompts
-- Dynamic team showcase with real-time Firestore sync
-
-## Technical Stack
-- **Frontend**: React 18, Vite, Tailwind CSS, Framer Motion, React Parallax Tilt, Lucide React
-- **Backend**: Firebase Firestore, Firebase Storage, Razorpay, EmailJS
-- **Security**: Authentication guards, data validation, production-hardened webhook endpoints`,
-      technologies: [
-        'JavaScript',
-        'React',
-        'Vite',
-        'Tailwind CSS',
-        'Firebase',
-        'Razorpay',
-        'Framer Motion',
-      ],
-      githubUrl: 'https://github.com/NITHINKR06/betacsinmamit',
-      status: 'completed',
-      priority: 'high',
     },
   ] as Project[],
 

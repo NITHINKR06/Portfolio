@@ -54,6 +54,162 @@ type CuratedOverride = Omit<
 };
 
 const CURATED_DOSSIERS: Record<string, CuratedOverride> = {
+  employment: {
+    name: 'ProMarket (Employment)',
+    tagline: 'Horizontally scaled local services marketplace built for fault tolerance.',
+    summary:
+      'Connects customers with verified local professionals across India, with atomic slot locking against double-booking, UPI QR payments, 3-node Patroni PostgreSQL HA, and full Prometheus/Grafana/Jaeger observability.',
+    columns: [
+      {
+        title: 'Marketplace',
+        tone: DOSSIER_SLATE,
+        items: [
+          'Search & filter pros by trade, location, rate, and rating',
+          'Atomic TimeSlot locking (FOR UPDATE + Idempotency-Key)',
+          'Provider availability, booking lifecycle, and UPI QR flow',
+          '130+ automated unit, concurrency, and Toxiproxy fault tests',
+        ],
+      },
+      {
+        title: 'Distributed Reliability',
+        tone: DOSSIER_RUST,
+        items: [
+          '3x FastAPI replicas behind NGINX least_conn load balancer',
+          'Fail-open Redis read-through cache (184.13 req/s benchmarked)',
+          '3-node Patroni + etcd PostgreSQL HA behind HAProxy (RPO 0)',
+          'Prometheus, Grafana, Alertmanager, Jaeger OTLP + Terraform IaC',
+        ],
+      },
+    ],
+    archNote:
+      'Requests land on NGINX, route across replicated FastAPI services with Redis read-through caching, and commit atomically against an HA Patroni PostgreSQL cluster.',
+    stages: [
+      { n: '01', title: 'Edge & Load Balancing', what: 'NGINX least_conn distributes traffic evenly across 3 stateless FastAPI replicas.', tech: 'NGINX, Next.js 15' },
+      { n: '02', title: 'Cache & Resilience', what: 'Fail-open Redis cache accelerates catalog search while circuit breakers protect external calls.', tech: 'FastAPI, Redis 7' },
+      { n: '03', title: 'Atomic Booking Lock', what: 'PostgreSQL FOR UPDATE row locks and partial unique idempotency keys eliminate double-booking.', tech: 'SQLAlchemy, PostgreSQL 16' },
+      { n: '04', title: 'HA & Observability', what: 'Patroni handles primary failover behind HAProxy while OTLP traces and SLO alerts stream to Jaeger and Grafana.', tech: 'Patroni, Terraform, Grafana' },
+    ],
+    stack: [
+      { key: 'Frontend', vals: 'Next.js 15, React 19, Tailwind CSS' },
+      { key: 'Backend & API', vals: 'Python, FastAPI, SQLAlchemy, Alembic, Redis 7, NGINX' },
+      { key: 'HA & Observability', vals: 'PostgreSQL 16 (Patroni + etcd + HAProxy), Docker, Terraform, Prometheus, Grafana, Jaeger' },
+    ],
+    commands: [
+      'git clone https://github.com/NITHINKR06/Employment',
+      'cd Employment && docker compose up --build',
+    ],
+    facts: [
+      { k: 'Throughput', v: '184 req/s' },
+      { k: 'HA Failover', v: 'RPO 0' },
+      { k: 'API Modules', v: '22' },
+      { k: 'Auto Tests', v: '130+' },
+    ],
+    topics: ['fastapi', 'distributed-systems', 'postgresql-ha', 'terraform', 'observability'],
+  },
+  trafficsense: {
+    name: 'TrafficSense',
+    tagline: 'Verified civic traffic intelligence without 24/7 background tracking.',
+    summary:
+      'A privacy-first web and mobile mobility platform replacing crowd rumors with multi-source corroboration, Gemini Vision hazard checks, deterministic OSRM detours, and consent-guaranteed workplace delay receipts.',
+    columns: [
+      {
+        title: 'Verification & Privacy',
+        tone: DOSSIER_RUST,
+        items: [
+          'L1–L6 corroboration ladder with 50m spatial clustering',
+          'Multimodal Gemini Vision verification filters out fake uploads',
+          'Zero continuous background GPS surveillance',
+          'Cryptographically signed (Ed25519) employer delay receipts',
+        ],
+      },
+      {
+        title: 'Routing & Civic UI',
+        tone: DOSSIER_SLATE,
+        items: [
+          'OSRM route planner with 200m incident collision detection',
+          'Conservative detour alerts triggered only for >= 5 min savings',
+          'Role-isolated Postgres/Supabase access via RLS policies',
+          'Authority hotspot heatmaps and municipal CSV analytics',
+        ],
+      },
+    ],
+    archNote:
+      'Citizen segment reports pass spatial clustering, quantitative slowdown checks, and Gemini Vision validation before driving OSRM detour routing or signed delay proofs.',
+    stages: [
+      { n: '01', title: 'Report & Snap', what: 'Commuters report delays bound strictly to arterial road segments.', tech: 'Next.js 16, PostGIS' },
+      { n: '02', title: 'Corroborate & Verify', what: 'Multiple independent reports, slowdown metrics, and Gemini Vision confirm real incidents.', tech: 'Gemini 2.5 Flash, RPC' },
+      { n: '03', title: 'Route & Alert', what: 'OSRM computes corridor spread and issues alerts only when verified time savings exceed 300s.', tech: 'OSRM, Leaflet' },
+      { n: '04', title: 'Receipt & Audit', what: 'Commuters share signed delay summaries cleanly without exposing GPS paths.', tech: 'Ed25519, Supabase RLS' },
+    ],
+    stack: [
+      { key: 'Web & Mobile', vals: 'Next.js 16 (Turbopack), Tailwind CSS, Leaflet, Expo SDK 57, React Native' },
+      { key: 'Data & Spatial', vals: 'PostgreSQL 17, PostGIS, Supabase (Row-Level Security & RPCs)' },
+      { key: 'AI & Routing', vals: 'Google Gemini Vision API, OSRM' },
+    ],
+    commands: [
+      'git clone https://github.com/NITHINKR06/TrafficSense',
+      'cd TrafficSense && npm install && npm run dev',
+    ],
+    facts: [
+      { k: 'Verification', v: 'L1 – L6' },
+      { k: 'Cluster Radius', v: '50 m' },
+      { k: 'Clients', v: 'Web + Expo' },
+      { k: 'Signatures', v: 'Ed25519' },
+    ],
+    topics: ['civic-tech', 'postgis', 'gemini-vision', 'osrm', 'nextjs'],
+  },
+  droplink: {
+    name: 'DropLink',
+    tagline: 'Drag, drop, done. Bidirectional file transfer between PC and mobile.',
+    summary:
+      'An instant peer-to-session file, folder, clipboard text, and chat bridge working seamlessly across local Wi-Fi and hosted web without accounts, logins, or Bluetooth pairing.',
+    columns: [
+      {
+        title: 'Transfer UX',
+        tone: DOSSIER_SLATE,
+        items: [
+          'Zero-login room link instant across desktop and mobile',
+          'Drag-and-drop files, folders, or Ctrl+V clipboard paste',
+          'Real-time WebSocket progress bars and inline session chat',
+          'One-tap individual downloads or grouped ZIP bundles',
+        ],
+      },
+      {
+        title: 'Safety & Ops',
+        tone: DOSSIER_RUST,
+        items: [
+          'Chunked asynchronous uploads over FastAPI + Uvicorn',
+          'Strict path-traversal sanitization and size ceilings',
+          'Configurable automatic session & file expiry cleanup',
+          'Locust benchmarks, Toxiproxy fault tests & Prometheus metrics',
+        ],
+      },
+    ],
+    archNote:
+      'Files stream asynchronously in chunks into validated session directories while WebSocket rooms broadcast state and download links instantly to every paired device.',
+    stages: [
+      { n: '01', title: 'Session Room', what: 'Opening the link establishes a live WebSocket channel between desktop and phone.', tech: 'FastAPI WebSockets' },
+      { n: '02', title: 'Chunked Ingest', what: 'Selected files or pasted blobs stream concurrently in async chunks with path validation.', tech: 'Python, asyncio' },
+      { n: '03', title: 'Instant Sync', what: 'Connected clients receive real-time progress events and render download/chat updates.', tech: 'React, JavaScript' },
+      { n: '04', title: 'ZIP & Expiry', what: 'Multi-file batches stream cleanly as grouped ZIPs before scheduled TTL cleanup runs.', tech: 'ZIP Stream, Prometheus' },
+    ],
+    stack: [
+      { key: 'Backend', vals: 'Python, FastAPI, Uvicorn, WebSockets' },
+      { key: 'Frontend', vals: 'React, JavaScript, HTML, CSS' },
+      { key: 'Testing & Ops', vals: 'unittest, Jest, Locust, Toxiproxy, Prometheus, Grafana' },
+    ],
+    commands: [
+      'git clone https://github.com/NITHINKR06/droplink',
+      'cd droplink/backend && pip install -r requirements.txt && uvicorn main:app --host 0.0.0.0 --port 8000',
+    ],
+    facts: [
+      { k: 'Auth Needed', v: 'None' },
+      { k: 'Transport', v: 'WebSocket' },
+      { k: 'Packaging', v: 'Auto ZIP' },
+      { k: 'Load Tested', v: 'Locust' },
+    ],
+    topics: ['fastapi', 'websockets', 'file-transfer', 'react', 'lan-sharing'],
+  },
   codesentinel: {
     name: 'CodeSentinel',
     tagline: 'Find vulnerabilities. Prove them real. Fix them automatically.',

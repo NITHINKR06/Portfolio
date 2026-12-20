@@ -110,8 +110,8 @@ function KpiCount({ value, play }: { value: string; play: boolean }) {
       return;
     }
     const controls = animate(0, target, {
-      duration: 1.3,
-      delay: 0.35,
+      duration: 0.85,
+      delay: 0.08,
       ease: 'easeOut',
       onUpdate: (v) => setShown(v),
     });
@@ -267,21 +267,24 @@ export function ProjectBinder({
   const pointerRaf = useRef(0);
   const isMobile = useMedia('(max-width: 767px)');
 
-  const flagshipProjects = useMemo(() => projects.slice(0, 6), [projects]);
+  const SLOT_COUNT = 6;
+  const flagshipProjects = useMemo(() => projects.slice(0, 5), [projects]);
   const metas = useMemo(
     () => flagshipProjects.map((p, idx) => getBinderMeta(p.id, idx)),
     [flagshipProjects],
   );
   const N = flagshipProjects.length;
-  const sheetCount = 2 * N + 2; // cover + (vellum + paper) * N + archive page
+  const sheetCount = 2 * SLOT_COUNT + 2; // cover + (vellum + paper) * 6 physical spreads (5 projects + 1 blank spread) + archive page
 
   const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [turnedCount, setTurnedCount] = useState<number>(0);
   const [binderState, setBinderState] = useState<'closed' | 'open' | 'finished'>('closed');
 
   const animRef = useRef({
     currentT: 0,
     targetT: 0,
     lastActive: -1,
+    lastTurned: -1,
     lastState: '' as string,
     isDragging: false,
     dragStartX: 0,
@@ -313,7 +316,7 @@ export function ProjectBinder({
     [N, scrollToUnit],
   );
 
-  const lastTurnEnd = STOP_OFFSET + (N - 1) * STOP_STEP + 0.05 + 0.78;
+  const lastTurnEnd = STOP_OFFSET + (SLOT_COUNT - 1) * STOP_STEP + 0.05 + 0.78;
   const closeTurnStart = lastTurnEnd + 0.22; // ~7.95
   const closeTurnEnd = closeTurnStart + 0.92; // ~8.87
 
@@ -321,7 +324,7 @@ export function ProjectBinder({
   const sheetWindows = useMemo(() => {
     const windows: { start: number; end: number }[] = [];
     windows.push({ start: 0.08, end: 0.96 });
-    for (let i = 0; i < N; i++) {
+    for (let i = 0; i < SLOT_COUNT; i++) {
       const vStart = i === 0 ? 0.54 : STOP_OFFSET + (i - 1) * STOP_STEP + 0.3;
       const vEnd = i === 0 ? 1.32 : STOP_OFFSET + i * STOP_STEP - 0.04;
       windows.push({ start: vStart, end: vEnd });
@@ -330,7 +333,7 @@ export function ProjectBinder({
     }
     windows.push({ start: closeTurnStart, end: closeTurnEnd });
     return windows;
-  }, [N, closeTurnStart, closeTurnEnd]);
+  }, [SLOT_COUNT, closeTurnStart, closeTurnEnd]);
 
   useEffect(() => {
     if (isMobile) return;
@@ -378,6 +381,7 @@ export function ProjectBinder({
         progressBarRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
       }
 
+      let nextTurned = 0;
       for (let i = 0; i < sheetWindows.length; i++) {
         const el = sheetRefs.current[i];
         if (!el) continue;
@@ -388,12 +392,21 @@ export function ProjectBinder({
         const swinging = deg < -1.5 && deg > -178.5;
         const peak = swinging ? 1 - Math.abs(deg + 90) / 90 : 0;
 
+        if (flipped && i >= 2 && i <= 2 * N && i % 2 === 0) {
+          nextTurned++;
+        }
+
         // depth order: right stack = earlier on top, left stack = later on top; a turning sheet rides above both
         const baseZ = flipped ? (i + 1) * SHEET_Z : (sheetCount - i) * SHEET_Z;
         const z = baseZ;
         el.style.transform = `translateZ(calc(var(--k) * ${z.toFixed(2)})) rotateY(${deg.toFixed(2)}deg)`;
         el.style.setProperty('--sw', peak.toFixed(3));
         el.classList.toggle('is-f', flipped);
+      }
+
+      if (nextTurned !== animRef.current.lastTurned) {
+        animRef.current.lastTurned = nextTurned;
+        setTurnedCount(nextTurned);
       }
 
       const rawIdx = Math.round((t - STOP_OFFSET) / STOP_STEP);
@@ -679,11 +692,41 @@ export function ProjectBinder({
                 </div>
               </div>
 
-              {/* SHEETS 1..2N — frosted vellum divider + cotton paper project page */}
-              {flagshipProjects.map((project, idx) => {
+              {/* SHEETS 1..2*SLOT_COUNT — frosted vellum divider + cotton paper page (5 projects + blank trailing pages) */}
+              {Array.from({ length: SLOT_COUNT }).map((_, idx) => {
+                const project = flagshipProjects[idx];
                 const meta = metas[idx];
                 const vi = 1 + idx * 2;
                 const pi = 2 + idx * 2;
+
+                if (!project || !meta) {
+                  return (
+                    <React.Fragment key={`blank-spread-${idx}`}>
+                      <div
+                        ref={(el) => {
+                          sheetRefs.current[vi] = el;
+                        }}
+                        className="rbk-sh rbk-paper rbk-vellum"
+                      >
+                        <span className="rbk-ss" />
+                        <div className="rbk-face rf1 rbk-vl rbk-holes" />
+                        <div className="rbk-face rb2 rbk-vl rbk-holes-left" />
+                      </div>
+
+                      <div
+                        ref={(el) => {
+                          sheetRefs.current[pi] = el;
+                        }}
+                        className="rbk-sh rbk-paper"
+                      >
+                        <span className="rbk-ss" />
+                        <div className="rbk-face rf1 rbk-pp rbk-holes" />
+                        <div className="rbk-face rb2 rbk-pp rbk-pp-back rbk-holes-left" />
+                      </div>
+                    </React.Fragment>
+                  );
+                }
+
                 return (
                   <React.Fragment key={project.id}>
                     <div
@@ -723,11 +766,11 @@ export function ProjectBinder({
                       <span className="rbk-ss" />
                       {/* right page */}
                       <div className="rbk-face rf1 rbk-pp rbk-holes">
-                        <div className="absolute inset-0 flex flex-col pl-[calc(96*var(--k))] pr-[calc(54*var(--k))] pb-[calc(44*var(--k))]">
-                          <figure className="rbk-im shrink-0" style={{ height: 'calc(830 * var(--k))', flex: '0 0 auto' }}>
+                        <div className="absolute inset-0 flex flex-col pt-[calc(44*var(--k))] pl-[calc(96*var(--k))] pr-[calc(54*var(--k))] pb-[calc(44*var(--k))]">
+                          <figure className="rbk-im shrink-0">
                             <BinderProjectPlate id={project.id} />
                           </figure>
-                          <figcaption className="mt-[calc(16*var(--k))] font-mono text-[calc(19*var(--k))] leading-snug text-[#5E5A54]">
+                          <figcaption className="mt-[calc(20*var(--k))] font-mono text-[calc(19*var(--k))] leading-snug text-[#5E5A54]">
                             {meta.figureCaption}
                           </figcaption>
 
@@ -799,7 +842,7 @@ export function ProjectBinder({
                               className="font-black uppercase leading-[0.82] tracking-[-0.03em] text-[#141414]"
                               style={{ fontFamily: "'Big Shoulders Display', Impact, sans-serif", fontSize: 'calc(230 * var(--k))' }}
                             >
-                              <KpiCount value={meta.kpi} play={activeIndex > idx || binderState === 'finished'} />
+                              <KpiCount value={meta.kpi} play={turnedCount > idx || binderState === 'finished'} />
                             </div>
                             <p className="mt-[calc(18*var(--k))] max-w-[34ch] font-mono text-[calc(23*var(--k))] leading-relaxed text-[#5E5A54]">
                               {meta.kpiLabel}

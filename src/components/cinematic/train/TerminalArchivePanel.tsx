@@ -7,8 +7,8 @@
  * @license Attribution required
  */
 import { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Github, ExternalLink, ArrowRight, ArrowLeft, Terminal, Filter } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Search, Github, ExternalLink, ArrowRight, ArrowLeft, Terminal } from 'lucide-react';
 import type { Project } from '../../../data';
 
 interface TerminalArchivePanelProps {
@@ -97,7 +97,7 @@ export function TerminalArchivePanel({
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#D93829] bg-[#D93829] font-mono text-xs font-bold text-white hover:bg-[#B52B1E] shadow-sm transition-all self-start sm:self-auto"
         >
           <ArrowLeft size={14} />
-          <span>RETURN TO VANDE BHARAT EXPRESS</span>
+          <span>Go back</span>
         </button>
       </div>
 

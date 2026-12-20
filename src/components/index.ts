@@ -10,6 +10,7 @@ export { NavMenu } from './NavMenu';
 export { PageTransition } from './PageTransition';
 export { ProjectDetailModal } from './ProjectDetailModal';
 export { Projects } from './Projects';
+export { ProjectsArchivePage } from './ProjectsArchive';
 export { ResumeModal } from './ResumeModal';
 export { SectionReveal } from './SectionReveal';
 export { SectionTransition } from './SectionTransition';

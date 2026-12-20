@@ -23,7 +23,7 @@ const ProjectDetailModal = lazy(() =>
   import('./components/ProjectDetailModal').then((m) => ({ default: m.ProjectDetailModal })),
 );
 import { useLenis } from './hooks';
-import type { Project } from './data';
+import { portfolioData, type Project } from './data';
 import { MobilePortfolio, useIsMobile } from './mobile';
 
 function ScrollToTop() {
@@ -112,7 +112,12 @@ function PortfolioHome({ onResumeClick }: { onResumeClick: () => void }) {
 
       {/* ── Project Modal ─────────────────────────────────── */}
       <Suspense fallback={null}>
-        <ProjectDetailModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+        <ProjectDetailModal
+          project={selectedProject}
+          projects={portfolioData.projects}
+          onSelectProject={setSelectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
       </Suspense>
     </>
   );

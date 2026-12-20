@@ -1,10 +1,8 @@
-export { LineNumbers, LineNumbersSidebar } from './LineNumbers';
-export { ModalTitleBar } from './ModalTitleBar';
-export { ModalActivityBar } from './ModalActivityBar';
-export { ModalTabBar } from './ModalTabBar';
-export { ModalBreadcrumb } from './ModalBreadcrumb';
-export { ModalStatusBar } from './ModalStatusBar';
-export { ReadmeTab } from './ReadmeTab';
-export { StackTab } from './StackTab';
-export { LinksTab } from './LinksTab';
-export { statusConfig, tabs, syntaxComment, syntaxKey, syntaxStr, syntaxPunct, syntaxKeyword, syntaxNum } from './constants';
+export { buildProjectDossier, DOSSIER_RUST, DOSSIER_SLATE } from './projectDossierAdapter';
+export type {
+  ProjectDossierData,
+  DossierColumn,
+  DossierStage,
+  DossierStackGroup,
+  DossierFact,
+} from './projectDossierAdapter';

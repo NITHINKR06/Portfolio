@@ -141,3 +141,73 @@
   scroll-snap-align: start;
   flex-shrink: 0;
 }
+
+/* Editorial Mobile Skills & Certificates Styles */
+.mobile-editorial-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-skill-logo {
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.mobile-skill-reveal {
+  animation: mobileSkillReveal 0.3s ease-out;
+}
+
+@keyframes mobileSkillReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.mobile-editorial-link {
+  color: #5e5a54;
+  transition: color 0.2s ease;
+}
+
+.mobile-editorial-link:hover {
+  color: #d93829;
+}
+
+.mobile-cert-sheet-up {
+  animation: mobileCertUp 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.mobile-cert-fade {
+  animation: mobileCertFade 0.25s ease-out;
+}
+
+@keyframes mobileCertUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes mobileCertFade {
+  from {
+    opacity: 0;
+  }
+}
+
+.mobile-cert-nav {
+  cursor: pointer;
+}
+
+.mobile-cert-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-skill-logo {
+    transition: none;
+  }
+  .mobile-skill-reveal,
+  .mobile-cert-sheet-up,
+  .mobile-cert-fade {
+    animation: none;
+  }
+}

@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import ProjectsArchive from '../ProjectsArchive/ProjectsArchive';
 import { ARCHIVE_PROJECTS, AREAS } from '../ProjectsArchive/projects';
 import { ProjectsArchivePage } from '../ProjectsArchive/ProjectsArchivePage';
+import { MobileProjects } from '../../mobile/MobileProjects';
 
 function mockMatchMedia(pointerMatches: boolean) {
   window.matchMedia = vi.fn().mockImplementation((query: string) => ({
@@ -73,5 +74,19 @@ describe('ProjectsArchive', () => {
 
     const matches = await screen.findAllByText('Project 1 of 8');
     expect(matches.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('renders MobileProjects with the new embedded archive design and without All Projects or Go back buttons', () => {
+    const onProjectClick = vi.fn();
+    render(<MobileProjects onProjectClick={onProjectClick} />);
+
+    expect(screen.getByRole('heading', { name: /projects/i })).toBeInTheDocument();
+    expect(screen.getByText('(08)')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /all projects/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /go back/i })).not.toBeInTheDocument();
+
+    const detailsBtn = screen.getAllByRole('button', { name: /read the details/i })[0];
+    fireEvent.click(detailsBtn);
+    expect(onProjectClick).toHaveBeenCalledWith(expect.objectContaining({ id: 'employment' }));
   });
 });

@@ -28,3 +28,6 @@ testing/
 
 screenshots/
 *.zip
+
+# Optional npm cache directory
+pnpm-workspace.yaml

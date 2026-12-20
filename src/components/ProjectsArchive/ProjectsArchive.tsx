@@ -50,6 +50,7 @@ export interface ProjectsArchiveProps {
   onBack?: () => void;
   backHref?: string;
   backLabel?: string;
+  embedded?: boolean;
 }
 
 export default function ProjectsArchive({
@@ -59,8 +60,10 @@ export default function ProjectsArchive({
   onBack,
   backHref = '/#projects',
   backLabel = 'Go back',
+  embedded = false,
 }: ProjectsArchiveProps) {
-  const pointerMode = useMedia(HOVER_QUERY, true);
+  const pointerQuery = useMedia(HOVER_QUERY, true);
+  const pointerMode = !embedded && pointerQuery;
   const reducedMotion = useMedia(REDUCED_QUERY, false);
 
   const [area, setArea] = useState<'all' | ArchiveAreaKey>('all');
@@ -171,26 +174,33 @@ export default function ProjectsArchive({
     onBack();
   };
 
+  const Container = embedded ? 'div' : 'main';
+  const TitleTag = embedded ? 'h2' : 'h1';
+
   return (
-    <main className={`pa ${pointerMode ? 'pa--pointer' : 'pa--touch'}`}>
+    <Container
+      className={`pa ${pointerMode ? 'pa--pointer' : 'pa--touch'}${embedded ? ' pa--embedded' : ''}`}
+    >
       <div className="pa-inner">
         <header className="pa-head">
-          <a className="pa-back" href={backHref} onClick={handleBackClick}>
-            <svg
-              aria-hidden="true"
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M10 3.5L5.5 8l4.5 4.5" />
-            </svg>
-            {backLabel}
-          </a>
+          {!embedded && (
+            <a className="pa-back" href={backHref} onClick={handleBackClick}>
+              <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M10 3.5L5.5 8l4.5 4.5" />
+              </svg>
+              {backLabel}
+            </a>
+          )}
           <p className="pa-intro">
             {pointerMode
               ? 'Everything I have built, from security tools to distributed systems. Hover a project to preview it.'
@@ -198,9 +208,9 @@ export default function ProjectsArchive({
           </p>
         </header>
 
-        <h1 className="pa-title">
+        <TitleTag className="pa-title">
           Projects<sup className="pa-count">({pad(list.length)})</sup>
-        </h1>
+        </TitleTag>
 
         <div className="pa-filters" role="group" aria-label="Filter by area">
           {filters.map((f) => (
@@ -399,6 +409,6 @@ export default function ProjectsArchive({
 
         {list.length === 0 && <p className="pa-empty">No projects in this area yet.</p>}
       </div>
-    </main>
+    </Container>
   );
 }

@@ -226,6 +226,12 @@
 /* ---------- touch mode: tap to expand ---------- */
 
 .pa--touch { padding: 16px 20px 120px; }
+.pa--embedded {
+  min-height: auto;
+  background: transparent;
+  padding: 28px 20px 44px;
+}
+.pa--embedded .pa-title { font-size: clamp(64px, 16vw, 120px); }
 .pa--touch .pa-intro { max-width: none; font-size: 15.5px; }
 .pa--touch .pa-title { margin-top: 10px; }
 .pa--touch .pa-filters {

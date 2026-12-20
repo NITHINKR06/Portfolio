@@ -3,7 +3,7 @@
  * @description About section of the Animated 3D Portfolio
  * @author      Nithin K R — https://github.com/NITHINKR06
  * @license     Attribution required — see LICENSE in project root
- * @source      https://github.com/NITHINKR06/Animated_Portfolio
+ * @source      https://github.com/NITHINKR06/Portfolio
  */
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';

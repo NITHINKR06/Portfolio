@@ -285,12 +285,12 @@ function App() {
         {isLoading && <LoadingScreen key="loading" onComplete={handleLoadingComplete} />}
       </AnimatePresence>
       {/* ── Portfolio attribution watermark — required by LICENSE ──────────── */}
-      {/* Author: Nithin K R | https://github.com/NITHINKR06/Animated_Portfolio */}
+      {/* Author: Nithin K R | https://github.com/NITHINKR06/Portfolio */}
       <span
         aria-hidden="true"
         data-portfolio-author="Nithin K R"
         data-portfolio-github="NITHINKR06"
-        data-portfolio-origin="https://github.com/NITHINKR06/Animated_Portfolio"
+        data-portfolio-origin="https://github.com/NITHINKR06/Portfolio"
         data-portfolio-license="Attribution required"
         style={{
           display: 'none',

@@ -702,7 +702,7 @@ Usage examples:
 High-level structure:
 
 ```txt
-Animated_Portfolio/
+Portfolio/
 ├── public/
 │   ├── 3d/
 │   ├── certificate/

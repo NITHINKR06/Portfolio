@@ -6,7 +6,7 @@
  *   instead of re-implementing lookalikes.
  * @author      Nithin K R — https://github.com/NITHINKR06
  * @license     Attribution required — see LICENSE in project root
- * @source      https://github.com/NITHINKR06/Animated_Portfolio
+ * @source      https://github.com/NITHINKR06/Portfolio
  */
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';

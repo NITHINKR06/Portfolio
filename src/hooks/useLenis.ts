@@ -4,7 +4,7 @@
  *
  * @author  Nithin K R (https://github.com/NITHINKR06)
  * @license Attribution required — see LICENSE
- * @source  https://github.com/NITHINKR06/Animated_Portfolio
+ * @source  https://github.com/NITHINKR06/Portfolio
  */
 import { useEffect } from 'react';
 import Lenis from 'lenis';

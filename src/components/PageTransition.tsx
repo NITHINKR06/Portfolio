@@ -3,7 +3,7 @@
  * @description PageTransition section of the Animated 3D Portfolio
  * @author      Nithin K R — https://github.com/NITHINKR06
  * @license     Attribution required — see LICENSE in project root
- * @source      https://github.com/NITHINKR06/Animated_Portfolio
+ * @source      https://github.com/NITHINKR06/Portfolio
  *
  * Part of a personal portfolio. Content and design belong to Nithin K R.
  * Code structure may be studied; redistribution as personal portfolio

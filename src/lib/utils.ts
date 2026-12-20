@@ -3,7 +3,7 @@ import { twMerge } from 'tailwind-merge';
 
 /**
  * @author Nithin K R (NITHINKR06)
- * @see https://github.com/NITHINKR06/Animated_Portfolio
+ * @see https://github.com/NITHINKR06/Portfolio
  * Utility library for Animated 3D Portfolio.
  * Attribution required for derivative works — see LICENSE.
  */

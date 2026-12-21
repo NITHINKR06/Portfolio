@@ -146,7 +146,7 @@ function PortfolioHome({ onResumeClick }: { onResumeClick: () => void }) {
 
 function MenuStage({ children }: { children: React.ReactNode }) {
   const [stageState, setStageState] = useState<'closed' | 'entering' | 'open' | 'closing'>('closed');
-  const [snap, setSnap] = useState({ scrollY: 0, vh: 800 });
+  const [snap, setSnap] = useState({ scrollY: 0, vh: 800, vw: 1280 });
   const timerRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
 
@@ -173,7 +173,8 @@ function MenuStage({ children }: { children: React.ReactNode }) {
           window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const scrollY = window.scrollY;
         const vh = window.innerHeight || 800;
-        setSnap({ scrollY, vh });
+        const vw = window.innerWidth || 1280;
+        setSnap({ scrollY, vh, vw });
 
         if (reduced) {
           setStageState('open');
@@ -211,8 +212,12 @@ function MenuStage({ children }: { children: React.ReactNode }) {
   }, []);
 
   const isActive = stageState !== 'closed';
+  const isCompact = snap.vw < 768;
+  const targetScale = isCompact ? 0.38 : 0.42;
+  const targetTop = isCompact ? 16 : 22;
+  const targetRadius = isCompact ? '48px' : '56px';
   const clipInset = `inset(${snap.scrollY}px 0px max(0px, calc(100% - ${snap.scrollY + snap.vh}px)) 0px round ${
-    stageState === 'open' ? '62px' : '0px'
+    stageState === 'open' ? targetRadius : '0px'
   })`;
 
   const stageStyle: React.CSSProperties | undefined = isActive
@@ -223,13 +228,17 @@ function MenuStage({ children }: { children: React.ReactNode }) {
         transformOrigin: `50% ${snap.scrollY}px`,
         transform:
           stageState === 'open'
-            ? 'translate3d(0px, 22px, 0px) scale(0.42)'
+            ? `translate3d(0px, ${targetTop}px, 0px) scale(${targetScale})`
             : 'translate3d(0px, 0px, 0px) scale(1)',
         clipPath: clipInset,
+        filter:
+          stageState === 'open'
+            ? 'drop-shadow(0 24px 48px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 1px rgba(242, 240, 236, 0.35))'
+            : undefined,
         transition:
           stageState === 'entering'
             ? 'none'
-            : 'transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), clip-path 0.85s cubic-bezier(0.76, 0, 0.24, 1)',
+            : 'transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), clip-path 0.85s cubic-bezier(0.76, 0, 0.24, 1), filter 0.6s ease',
         cursor: stageState === 'open' ? 'pointer' : undefined,
       }
     : undefined;

@@ -26,15 +26,28 @@ describe('NavMenu', () => {
     const dialog = screen.getByRole('dialog', { name: /site menu/i });
     expect(dialog).toBeInTheDocument();
 
-    ['Start', 'About', 'Skills', 'Experience', 'Projects', 'Services', 'Contact'].forEach(
-      (label) => {
-        expect(screen.getByRole('button', { name: new RegExp(`^\\d+\\s*${label}$`) })).toBeInTheDocument();
-      },
-    );
+    [
+      'Start',
+      'About',
+      'Skills',
+      'Experience',
+      'Projects',
+      'Certifications',
+      'Services',
+      'Contact',
+    ].forEach((label) => {
+      expect(screen.getByRole('button', { name: new RegExp(`^\\d+\\s*${label}$`) })).toBeInTheDocument();
+    });
 
-    expect(screen.getByRole('button', { name: /all services/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /all services/i })).not.toBeInTheDocument();
+    expect(screen.queryByText('(Menu)')).not.toBeInTheDocument();
+    expect(screen.queryByText(/Karnataka/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/tap preview to return/i)).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /resume/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /nithinpoojari717@gmail\.com/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /email/i })).toHaveAttribute(
+      'href',
+      'mailto:nithinpoojari717@gmail.com',
+    );
   });
 
   it('shows Services as active location when rendered on /services route', () => {

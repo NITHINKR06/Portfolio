@@ -8,13 +8,12 @@
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Bird } from 'lucide-react';
+import { ArrowUpRight, Bird, FileText, Mail } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 /* ───────────── config ───────────── */
 const ACCENT = '#D93829';
 const EMAIL = 'nithinpoojari717@gmail.com';
-const LOCATION_LABEL = 'Nithin K R · Karnataka, IN';
 const DOMAIN = 'nithinkr.vercel.app';
 
 type Item = {
@@ -30,6 +29,7 @@ const ITEMS: Item[] = [
   { label: 'Skills', href: '#skills', image: '/nav/skills.webp' },
   { label: 'Experience', href: '#experience', image: '/nav/experience.webp' },
   { label: 'Projects', href: '#projects', image: '/nav/projects.webp' },
+  { label: 'Certifications', href: '#certification', image: '/nav/certifications.webp' },
   { label: 'Services', href: '/services', isRoute: true, image: '/nav/services.webp' },
   { label: 'Contact', href: '#contact', image: '/nav/contact.webp' },
 ];
@@ -41,7 +41,7 @@ const SECTION_TO_LABEL: Record<string, string> = {
   experience: 'Experience',
   education: 'Experience',
   projects: 'Projects',
-  certification: 'Projects',
+  certification: 'Certifications',
   contact: 'Contact',
 };
 const SECTION_IDS = Object.keys(SECTION_TO_LABEL);
@@ -168,8 +168,6 @@ export function NavMenu({ onResumeClick }: NavMenuProps) {
     [emitToggle, navigate, onStandaloneRoute, pathname],
   );
 
-  const servicesItem = ITEMS.find((i) => i.isRoute) ?? ITEMS[5];
-
   return (
     <>
       {/* ═════════ FULL-SCREEN EDITORIAL SHEET (sits behind scaled stage) ═════════ */}
@@ -184,129 +182,140 @@ export function NavMenu({ onResumeClick }: NavMenuProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: reduced ? 0 : 0.45, ease: EASE }}
-            className="fixed inset-0 z-[48] overflow-y-auto bg-[#0C0C0B] text-[#F2F0EC]"
+            className="fixed inset-0 z-[48] bg-[#0C0C0B] text-[#F2F0EC]"
           >
-            {/* Offset below the 0.42 scaled page preview card */}
-            <div className="mx-auto w-[min(1120px,calc(100%-32px))] pb-32 pt-[calc(22px+42vh+20px)] md:w-[min(1120px,calc(100%-48px))]">
-              {/* top bar */}
-              <motion.div
-                initial={reduced ? false : { opacity: 0, y: 22 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: reduced ? 0 : 0.28, duration: reduced ? 0 : 0.7, ease: ENTER_EASE }}
-                className="flex items-center justify-between border-b border-[#F2F0EC]/15 pb-[10px] text-[13px] text-[#F2F0EC]/55"
-              >
-                <span>(Menu)</span>
-                <span>{LOCATION_LABEL}</span>
-              </motion.div>
+            {/* Subtle ambient spotlight behind the scaled live page preview */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none fixed inset-x-0 top-0 h-[44vh]"
+              style={{
+                background:
+                  'radial-gradient(ellipse 65% 70% at 50% 42%, rgba(217, 56, 41, 0.12), rgba(242, 240, 236, 0.04) 45%, transparent 75%)',
+              }}
+            />
 
-              <div className="mt-[22px] grid items-center gap-[clamp(24px,4vw,64px)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-                {/* left: numbered uppercase condensed list */}
-                <motion.div
-                  initial={reduced ? false : { opacity: 0, y: 26 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: reduced ? 0 : 0.34, duration: reduced ? 0 : 0.75, ease: ENTER_EASE }}
-                >
-                  <ul className="flex flex-col" onMouseLeave={() => setHovered(null)}>
-                    {ITEMS.map((item, i) => {
-                      const isActive = item.label === activeLabel;
-                      const isCurrent = item.label === currentLabel;
-                      return (
-                        <li key={item.label}>
-                          <button
-                            type="button"
-                            onClick={() => go(item)}
-                            onMouseEnter={() => setHovered(item.label)}
-                            onFocus={() => setHovered(item.label)}
-                            className={`group flex items-start gap-3 text-left transition-all duration-300 ease-out ${
-                              isActive
-                                ? 'translate-x-[10px] opacity-100'
-                                : 'translate-x-0 opacity-30'
-                            }`}
-                          >
-                            <span className="mt-[0.45em] w-6 text-[12px] font-medium leading-none tabular-nums opacity-60">
-                              {String(i + 1).padStart(2, '0')}
-                            </span>
-                            <span className="flex items-center font-['Anton'] text-[clamp(28px,4.7vh,58px)] uppercase leading-[0.95] text-[#F2F0EC]">
-                              {item.label}
-                              {isCurrent && (
-                                <span
-                                  aria-hidden="true"
-                                  className="ml-3 inline-block h-[0.15em] w-[0.15em] rounded-full"
-                                  style={{ background: ACCENT }}
-                                />
-                              )}
-                            </span>
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-
-                  {/* quick link chips */}
+            {/* Dedicated scrollable sheet below the preview stage — never collides with MenuStage */}
+            <div className="fixed inset-x-0 bottom-0 top-[calc(16px+38vh+14px)] overflow-y-auto overscroll-contain md:top-[calc(22px+42vh+20px)]">
+              <div className="mx-auto flex min-h-full w-[min(1120px,calc(100%-32px))] flex-col justify-between pb-[96px] pt-1 md:w-[min(1120px,calc(100%-48px))] md:pb-36 md:pt-3">
+                <div className="grid flex-1 items-center gap-[clamp(20px,4vw,64px)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+                  {/* left: numbered uppercase condensed list */}
                   <motion.div
-                    initial={reduced ? false : { opacity: 0, y: 20 }}
+                    initial={reduced ? false : { opacity: 0, y: 26 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: reduced ? 0 : 0.44, duration: reduced ? 0 : 0.75, ease: ENTER_EASE }}
-                    className="mt-6 flex flex-wrap gap-2"
+                    transition={{ delay: reduced ? 0 : 0.34, duration: reduced ? 0 : 0.75, ease: ENTER_EASE }}
+                    className="flex flex-col justify-between md:block"
                   >
+                    <ul className="flex flex-col gap-0.5 md:gap-0" onMouseLeave={() => setHovered(null)}>
+                      {ITEMS.map((item, i) => {
+                        const isActive = item.label === activeLabel;
+                        const isCurrent = item.label === currentLabel;
+                        return (
+                          <li key={item.label}>
+                            <button
+                              type="button"
+                              onClick={() => go(item)}
+                              onMouseEnter={() => setHovered(item.label)}
+                              onFocus={() => setHovered(item.label)}
+                              className={`group flex items-start gap-3 text-left transition-all duration-300 ease-out ${
+                                isActive
+                                  ? 'translate-x-[10px] opacity-100'
+                                  : 'translate-x-0 opacity-30'
+                              }`}
+                            >
+                              <span className="mt-[0.42em] w-6 text-[12px] font-medium leading-none tabular-nums opacity-60">
+                                {String(i + 1).padStart(2, '0')}
+                              </span>
+                              <span className="flex items-center font-['Anton'] text-[clamp(30px,4.55vh,56px)] uppercase leading-[0.94] text-[#F2F0EC]">
+                                {item.label}
+                                {isCurrent && (
+                                  <span
+                                    aria-hidden="true"
+                                    className="ml-3 inline-block h-[0.15em] w-[0.15em] rounded-full"
+                                    style={{ background: ACCENT }}
+                                  />
+                                )}
+                              </span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </motion.div>
+
+                  {/* right: 16:10 cross-fading preview container */}
+                  <motion.div
+                    initial={reduced ? false : { opacity: 0, y: 26 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: reduced ? 0 : 0.38, duration: reduced ? 0 : 0.8, ease: ENTER_EASE }}
+                    className="relative hidden aspect-[16/10] w-full max-w-[472px] justify-self-end overflow-hidden rounded-[14px] bg-[#1d1d1b] md:block"
+                  >
+                    <div className="absolute inset-0 grid place-items-center font-['Anton'] text-5xl uppercase tracking-wide text-[#F2F0EC]/10 select-none">
+                      {activeItem.label}
+                    </div>
+                    <AnimatePresence>
+                      <motion.img
+                        key={activeItem.label}
+                        src={activeItem.image}
+                        alt=""
+                        onError={(e) => {
+                          e.currentTarget.style.opacity = '0';
+                        }}
+                        initial={{ opacity: 0, scale: 1.08 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: reduced ? 0 : 0.55, ease: ENTER_EASE }}
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    </AnimatePresence>
+                    <span className="absolute bottom-3 left-3 z-[2] rounded-full bg-[#0C0C0B]/60 px-[11px] py-[7px] text-[12px] leading-none text-[#F2F0EC] backdrop-blur-md">
+                      {DOMAIN}
+                      {activeItem.href.startsWith('/') ? activeItem.href : ''}
+                    </span>
+                  </motion.div>
+                </div>
+
+                {/* Email & Resume bar anchored cleanly right above the floating bottom pill */}
+                <motion.div
+                  initial={reduced ? false : { opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: reduced ? 0 : 0.44, duration: reduced ? 0 : 0.75, ease: ENTER_EASE }}
+                  className="mt-4 flex items-center justify-evenly border-t border-[#F2F0EC]/12 pt-3 md:mt-6 md:max-w-[472px] md:pt-4"
+                >
+                  <a
+                    href={`mailto:${EMAIL}`}
+                    aria-label={`Email ${EMAIL}`}
+                    className="group inline-flex min-h-[40px] items-center gap-2 text-[13px] uppercase tracking-[0.1em] text-[#F2F0EC]/85 transition-colors duration-200 hover:text-[#F2F0EC]"
+                    style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                  >
+                    <Mail size={15} className="shrink-0 text-[#D93829]" aria-hidden="true" />
+                    <span>Email</span>
+                    <ArrowUpRight
+                      size={13}
+                      aria-hidden="true"
+                      className="shrink-0 text-[#F2F0EC]/45 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F2F0EC]"
+                    />
+                  </a>
+
+                  {onResumeClick && (
                     <button
                       type="button"
-                      onClick={() => go(servicesItem)}
-                      className="inline-flex min-h-[38px] items-center rounded-full border border-[#F2F0EC]/22 px-[14px] text-[14px] text-[#F2F0EC] transition-colors duration-200 hover:bg-[#F2F0EC] hover:text-[#141413]"
-                    >
-                      All services
-                    </button>
-                    <a
-                      href={`mailto:${EMAIL}`}
-                      className="inline-flex min-h-[38px] items-center rounded-full border border-[#F2F0EC]/22 px-[14px] text-[14px] text-[#F2F0EC] transition-colors duration-200 hover:bg-[#F2F0EC] hover:text-[#141413]"
-                    >
-                      {EMAIL}
-                    </a>
-                    {onResumeClick && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          emitToggle(false, true);
-                          setOpen(false);
-                          onResumeClick();
-                        }}
-                        className="inline-flex min-h-[38px] items-center rounded-full border border-[#F2F0EC]/22 px-[14px] text-[14px] text-[#F2F0EC] transition-colors duration-200 hover:bg-[#F2F0EC] hover:text-[#141413]"
-                      >
-                        Resume
-                      </button>
-                    )}
-                  </motion.div>
-                </motion.div>
-
-                {/* right: 16:10 cross-fading preview container */}
-                <motion.div
-                  initial={reduced ? false : { opacity: 0, y: 26 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: reduced ? 0 : 0.38, duration: reduced ? 0 : 0.8, ease: ENTER_EASE }}
-                  className="relative hidden aspect-[16/10] w-full max-w-[472px] justify-self-end overflow-hidden rounded-[14px] bg-[#1d1d1b] md:block"
-                >
-                  <div className="absolute inset-0 grid place-items-center font-['Anton'] text-5xl uppercase tracking-wide text-[#F2F0EC]/10 select-none">
-                    {activeItem.label}
-                  </div>
-                  <AnimatePresence>
-                    <motion.img
-                      key={activeItem.label}
-                      src={activeItem.image}
-                      alt=""
-                      onError={(e) => {
-                        e.currentTarget.style.opacity = '0';
+                      onClick={() => {
+                        emitToggle(false, true);
+                        setOpen(false);
+                        onResumeClick();
                       }}
-                      initial={{ opacity: 0, scale: 1.08 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: reduced ? 0 : 0.55, ease: ENTER_EASE }}
-                      className="absolute inset-0 h-full w-full object-cover"
-                    />
-                  </AnimatePresence>
-                  <span className="absolute bottom-3 left-3 z-[2] rounded-full bg-[#0C0C0B]/60 px-[11px] py-[7px] text-[12px] leading-none text-[#F2F0EC] backdrop-blur-md">
-                    {DOMAIN}
-                    {activeItem.href.startsWith('/') ? activeItem.href : ''}
-                  </span>
+                      className="group inline-flex min-h-[40px] items-center gap-2 text-[13px] uppercase tracking-[0.1em] text-[#F2F0EC]/85 transition-colors duration-200 hover:text-[#F2F0EC]"
+                      style={{ fontFamily: "'JetBrains Mono', monospace" }}
+                    >
+                      <FileText size={15} className="shrink-0 text-[#D93829]" aria-hidden="true" />
+                      <span>Resume</span>
+                      <ArrowUpRight
+                        size={13}
+                        aria-hidden="true"
+                        className="shrink-0 text-[#F2F0EC]/45 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F2F0EC]"
+                      />
+                    </button>
+                  )}
                 </motion.div>
               </div>
             </div>

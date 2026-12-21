@@ -201,6 +201,12 @@
   cursor: default;
 }
 
+/* Editorial Mobile About focus-visible */
+.mobile-about-cta:focus-visible {
+  outline: 2px solid #D93829;
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mobile-skill-logo {
     transition: none;

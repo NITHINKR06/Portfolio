@@ -1,154 +1,113 @@
-import React, { useEffect, useRef } from 'react';
+import { useRef } from 'react';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { ArrowDown } from 'lucide-react';
+import './mobile.css';
 
-interface DisciplineItem {
-  key: string;
-  lines: string[];
-  dotOnLineIndex?: number;
+const HEADLINE_LINES = ["I'M YOUR", 'ENGINEER TO', 'GET SH*T DONE'];
+
+function Highlight({ children }: { children: string }) {
+  return (
+    <span className="font-semibold text-[#141414] bg-[#D93829]/[0.1] px-1.5 py-[1px] rounded-[4px] whitespace-nowrap">
+      {children}
+    </span>
+  );
 }
 
-const DISCIPLINES: DisciplineItem[] = [
-  { key: 'engineering', lines: ['ENGINEERING'], dotOnLineIndex: 0 },
-  { key: 'cybersecurity', lines: ['CYBERSECURITY'] },
-  { key: 'architecture', lines: ['SYSTEM', 'ARCHITECTURE'] },
-  { key: 'fullstack', lines: ['FULL-STACK WEB'] },
-  { key: 'cloud', lines: ['CLOUD & DEVOPS'] },
-  { key: 'anomaly', lines: ['ANOMALY', 'DETECTION'] },
-];
-
-const FOCUS_BOTTOM = 0.6;
-const FADE_END = 0.92;
+function scrollToContact() {
+  window.dispatchEvent(
+    new CustomEvent('lenis-scroll-to', {
+      detail: { target: '#contact' },
+    }),
+  );
+  const el = document.getElementById('contact');
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
 
 export function MobileAbout() {
-  const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  useEffect(() => {
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (prefersReducedMotion) {
-      itemRefs.current.forEach((el) => {
-        if (!el) return;
-        el.style.opacity = '1';
-        el.style.filter = 'blur(0px)';
-      });
-      return;
-    }
-
-    let rafId = 0;
-
-    const updateFocus = () => {
-      rafId = 0;
-      const vh = window.innerHeight || 700;
-
-      for (let i = 0; i < itemRefs.current.length; i++) {
-        const el = itemRefs.current[i];
-        if (!el) continue;
-
-        const rect = el.getBoundingClientRect();
-        const centerNorm = (rect.top + rect.height * 0.5) / vh;
-
-        if (centerNorm <= FOCUS_BOTTOM) {
-          el.style.opacity = '1';
-          el.style.filter = 'blur(0px)';
-        } else {
-          const raw = (centerNorm - FOCUS_BOTTOM) / (FADE_END - FOCUS_BOTTOM);
-          const t = Math.min(1, Math.max(0, raw));
-          const eased = t * t * (3 - 2 * t);
-          el.style.opacity = (1 - eased * 0.88).toFixed(3);
-          el.style.filter = `blur(${(eased * 4).toFixed(2)}px)`;
-        }
-      }
-    };
-
-    const onScroll = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(updateFocus);
-      }
-    };
-
-    updateFocus();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  const scrollToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    const el = document.getElementById('contact');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef, { once: true, amount: 0.25 });
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <section
+      ref={sectionRef}
       id="about"
-      className="relative w-full bg-[#ECE8DF] text-[#141414] py-20 px-6"
+      className="relative w-full bg-[#ECE8DF] text-[#141414] py-16 px-6"
+      style={{ fontFamily: 'Inter, system-ui, sans-serif' }}
     >
-      <div className="max-w-xl mx-auto flex flex-col gap-12">
-        <div>
-          <h2
-            className="font-black text-[38px] sm:text-[46px] leading-[0.94] tracking-[-0.02em] uppercase text-[#D93829]"
-            style={{ fontFamily: "'Big Shoulders Display', Impact, sans-serif" }}
-          >
-            I&apos;M YOUR ENGINEER TO GET SH*T DONE
-          </h2>
-
-          <p className="mt-4 text-[15px] sm:text-base leading-[1.45] text-[#141414] font-body font-normal">
-            i&apos;ve built full-stack web apps from scratch and torn systems apart to fix security
-            flaws. i&apos;ve engineered real-time platforms, ML anomaly detectors, and hardened cloud
-            networks. name it, i&apos;ve shipped it. if not, i&apos;ll figure it out. whenever,
-            wherever, i don&apos;t ship mediocre.
-          </p>
-
-          <a
-            href="#contact"
-            onClick={scrollToContact}
-            className="inline-block mt-6 font-mono text-xs sm:text-[13px] tracking-[0.14em] uppercase text-[#D93829]"
-          >
-            [ PUT ME TO WORK ]
-          </a>
-        </div>
-
-        <div
-          className="flex flex-col items-start gap-1 select-none"
-          style={{ fontFamily: "'Big Shoulders Display', Impact, sans-serif" }}
+      <div className="mx-auto max-w-[520px]">
+        <h2
+          className="font-black uppercase text-[#D93829]"
+          style={{
+            fontFamily: "'Big Shoulders Display', Impact, sans-serif",
+            fontSize: 'clamp(50px, 15.2vw, 66px)',
+            lineHeight: 0.88,
+            letterSpacing: '-0.02em',
+          }}
         >
-          {DISCIPLINES.map((item, idx) => (
-            <div
-              key={item.key}
-              ref={(el) => {
-                itemRefs.current[idx] = el;
-              }}
-              className="flex flex-col items-start font-black text-[64px] sm:text-[82px] leading-[0.83] tracking-[-0.015em] uppercase text-[#141414] will-change-[opacity,filter]"
-            >
-              {item.lines.map((line, lineIdx) => (
-                <span key={line} className="block">
-                  {item.dotOnLineIndex === lineIdx ? (
-                    <span>
-                      ENGINEER
-                      <span className="relative inline-block">
-                        I
-                        <span
-                          aria-hidden="true"
-                          className="absolute -top-[0.06em] left-1/2 -translate-x-1/2 w-[0.095em] h-[0.095em] rounded-full bg-[#D93829]"
-                        />
-                      </span>
-                      NG
-                    </span>
-                  ) : (
-                    line
-                  )}
-                </span>
-              ))}
-            </div>
+          {HEADLINE_LINES.map((line, idx) => (
+            <span key={line} className="block overflow-hidden">
+              <motion.span
+                className="block"
+                initial={prefersReducedMotion ? false : { y: '105%', opacity: 0 }}
+                animate={
+                  prefersReducedMotion || inView ? { y: '0%', opacity: 1 } : { y: '105%', opacity: 0 }
+                }
+                transition={{
+                  duration: 0.55,
+                  delay: idx * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                {line}
+                {idx === HEADLINE_LINES.length - 1 && (
+                  <span className="text-[#141414]">.</span>
+                )}
+              </motion.span>
+            </span>
           ))}
-        </div>
+        </h2>
+
+        <motion.p
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+          animate={prefersReducedMotion || inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+          transition={{ duration: 0.5, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-6 text-[16px] leading-[1.75] text-[#3A3732]"
+        >
+          I build full-stack web applications and backend systems using{' '}
+          <Highlight>Next.js</Highlight>, <Highlight>FastAPI</Highlight>, <Highlight>Go</Highlight>,
+          and <Highlight>PostgreSQL</Highlight>. From scalable marketplaces with{' '}
+          <Highlight>Redis</Highlight> caching, <Highlight>Docker</Highlight>, and{' '}
+          <Highlight>Terraform</Highlight> automation to real-time{' '}
+          <Highlight>WebSocket</Highlight> tools and security-focused platforms, I enjoy designing
+          reliable systems from the database up to the UI and fixing flaws before they ship.
+        </motion.p>
+
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+          animate={prefersReducedMotion || inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+          transition={{ duration: 0.45, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-7"
+        >
+          <button
+            type="button"
+            onClick={scrollToContact}
+            className="mobile-about-cta group inline-flex items-center gap-2 py-2 text-[13px] font-medium uppercase tracking-[0.14em] text-[#D93829] active:opacity-75 transition-opacity"
+            style={{
+              minHeight: '44px',
+              fontFamily: "'JetBrains Mono', monospace",
+            }}
+          >
+            <span>[ PUT ME TO WORK ]</span>
+            <ArrowDown
+              size={14}
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover:translate-y-0.5"
+            />
+          </button>
+        </motion.div>
       </div>
     </section>
   );

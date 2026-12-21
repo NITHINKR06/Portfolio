@@ -24,7 +24,7 @@ interface MobilePortfolioProps {
  * Excludes heavy Three.js scenes & desktop scroll-hijacks:
  *  - SystemScene (3D wall-blast & demolition) -> replaced by MobileSkills
  *  - ProjectsScene (3D Vande Bharat train express) -> replaced by MobileProjects (4-item progressive load)
- *  - IdentityScene (desktop pinned 3-panel horizontal track) -> replaced by MobileAbout (concise, zero text dump)
+ *  - IdentityScene (desktop pinned 3-panel horizontal track) -> replaced by MobileAbout (editorial statement)
  *  - CertificationScene (desktop layout) -> replaced by MobileCertifications (2-column grid + progressive load)
  *  - DigitalWorldCanvas (continuous background WebGL) -> omitted to preserve mobile GPU/battery
  *
@@ -56,7 +56,7 @@ export function MobilePortfolio({ onResumeClick, onProjectClick }: MobilePortfol
 
         <SectionTransition from="#F4F1EA" to="#ECE8DF" variant="ribbon-wave" />
 
-        {/* Scene 02: Minimal Editorial About */}
+        {/* Scene 02: Interactive Editorial About */}
         <MobileAbout />
 
         <SectionTransition from="#ECE8DF" to="#F4F1EA" variant="wave" />

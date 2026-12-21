@@ -19,7 +19,7 @@ function getProjectShortName(id: string, title: string): string {
 }
 
 export function MobileSkills() {
-  const [selectedSkill, setSelectedSkill] = useState<string | null>('TypeScript');
+  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
 
   const { groups, total } = useMemo(() => {
     const skillGroups = portfolioData.skills as Skill[];

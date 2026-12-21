@@ -68,7 +68,9 @@ export function NavMenu({ onResumeClick }: NavMenuProps) {
   /* ── track active viewport section ── */
   useEffect(() => {
     if (onStandaloneRoute) return;
-    const onScroll = () => {
+    let rafId = 0;
+    const updateSection = () => {
+      rafId = 0;
       if (document.body.dataset.menu === 'open') return;
       const pos = window.scrollY + window.innerHeight * 0.35;
       for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
@@ -79,9 +81,17 @@ export function NavMenu({ onResumeClick }: NavMenuProps) {
         }
       }
     };
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateSection);
+      }
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    updateSection();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, [onStandaloneRoute]);
 
   const currentLabel = onServices

@@ -306,6 +306,7 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
       hero.classList.remove('flashing');
     }
     setIsIntroRunning(false);
+    wakeLoopRef.current?.();
   }, []);
 
   // Replay intro
@@ -328,7 +329,10 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
     }
     setIsIntroRunning(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    setTimeout(() => goRef.current?.('enter'), 100);
+    setTimeout(() => {
+      goRef.current?.('enter');
+      wakeLoopRef.current?.();
+    }, 100);
   }, []);
 
   // Color bloom spotlight
@@ -337,6 +341,7 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
     target: 0,
     raf: 0,
   });
+  const wakeLoopRef = useRef<(() => void) | null>(null);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!frameRef.current) return;
@@ -604,8 +609,14 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
       t: Math.random() * 6.28,
     }));
 
+    let heroVisible = true;
+    const canAnimate = () => !destroyed && heroVisible && !document.hidden;
+
     const renderDust = () => {
-      if (destroyed || !dustCtx) return;
+      if (!canAnimate() || !dustCtx) {
+        dustFrameId = 0;
+        return;
+      }
       const w = heroEl.clientWidth;
       const h = heroEl.clientHeight;
       dustCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -943,8 +954,61 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
         }
       }
 
-      animFrameId = requestAnimationFrame(renderLoop);
+      const needsMainLoop = state.name !== 'done' || state.particles.length > 0;
+      if (needsMainLoop && canAnimate()) {
+        animFrameId = requestAnimationFrame(renderLoop);
+      } else {
+        animFrameId = 0;
+      }
     };
+
+    const wakeLoops = () => {
+      if (!canAnimate()) return;
+      lastTime = performance.now();
+      const st = animStateRef.current;
+      if (!animFrameId && (st.name !== 'done' || st.particles.length > 0)) {
+        animFrameId = requestAnimationFrame(renderLoop);
+      }
+      if (!dustFrameId) {
+        dustFrameId = requestAnimationFrame(renderDust);
+      }
+    };
+    wakeLoopRef.current = () => {
+      if (destroyed || !heroVisible || document.hidden) return;
+      lastTime = performance.now();
+      if (!animFrameId) animFrameId = requestAnimationFrame(renderLoop);
+      if (!dustFrameId) dustFrameId = requestAnimationFrame(renderDust);
+    };
+
+    const io =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              heroVisible = entries[0]?.isIntersecting ?? true;
+              if (heroVisible) {
+                wakeLoops();
+              } else {
+                if (animFrameId) {
+                  cancelAnimationFrame(animFrameId);
+                  animFrameId = 0;
+                }
+                if (dustFrameId) {
+                  cancelAnimationFrame(dustFrameId);
+                  dustFrameId = 0;
+                }
+              }
+            },
+            { threshold: 0.01 },
+          )
+        : null;
+    io?.observe(heroEl);
+
+    const onVisibility = () => {
+      if (!document.hidden) {
+        wakeLoops();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
 
     animFrameId = requestAnimationFrame(renderLoop);
 
@@ -975,8 +1039,11 @@ export const Hero: React.FC<HeroProps> = ({ onResumeClick }) => {
 
     return () => {
       destroyed = true;
-      cancelAnimationFrame(animFrameId);
-      cancelAnimationFrame(dustFrameId);
+      wakeLoopRef.current = null;
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      if (dustFrameId) cancelAnimationFrame(dustFrameId);
+      io?.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       ro.disconnect();
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);

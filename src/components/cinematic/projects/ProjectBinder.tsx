@@ -424,6 +424,8 @@ export function ProjectBinder({
       }
     };
 
+    let isRunning = false;
+
     const tick = () => {
       computeTargetFromScroll();
       const st = animRef.current;
@@ -434,15 +436,32 @@ export function ProjectBinder({
         if (Math.abs(st.targetT - st.currentT) < 0.001) st.currentT = st.targetT;
       }
       applyPose(st.currentT);
-      rafId = window.requestAnimationFrame(tick);
+      if (!prefersReduced && Math.abs(st.targetT - st.currentT) >= 0.001) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        isRunning = false;
+        rafId = 0;
+      }
+    };
+
+    const startTick = () => {
+      if (!isRunning) {
+        isRunning = true;
+        rafId = window.requestAnimationFrame(tick);
+      }
     };
 
     computeTargetFromScroll();
     animRef.current.currentT = animRef.current.targetT;
     applyPose(animRef.current.currentT);
-    rafId = window.requestAnimationFrame(tick);
+    window.addEventListener('scroll', startTick, { passive: true });
+    window.addEventListener('resize', startTick, { passive: true });
 
-    return () => window.cancelAnimationFrame(rafId);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', startTick);
+      window.removeEventListener('resize', startTick);
+    };
   }, [N, sheetWindows, sheetCount, lastTurnEnd, closeTurnStart, closeTurnEnd, isMobile]);
 
   // arrow keys flip pages while the binder is pinned

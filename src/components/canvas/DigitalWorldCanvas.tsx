@@ -126,7 +126,7 @@ export function DigitalWorldCanvas() {
         alpha: false,
         powerPreference: 'high-performance',
       });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.25 : 1.8));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1 : 1.25));
       renderer.setSize(width, height);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.0;
@@ -402,12 +402,18 @@ export function DigitalWorldCanvas() {
     window.addEventListener('resize', handleResize);
 
     // --- Main Render Loop ---
-    let animationFrameId: number;
-    let clock = new THREE.Clock();
+    let animationFrameId = 0;
+    let destroyed = false;
+    const clock = new THREE.Clock();
+    const offsetPos = new THREE.Vector3();
 
     const render = () => {
+      if (destroyed || document.hidden) {
+        animationFrameId = 0;
+        return;
+      }
       animationFrameId = requestAnimationFrame(render);
-      const delta = clock.getDelta();
+      clock.getDelta();
       const elapsedTime = clock.getElapsedTime();
 
       // Mouse Parallax Damping
@@ -415,7 +421,7 @@ export function DigitalWorldCanvas() {
       mouse.y += (mouse.targetY - mouse.y) * 0.05;
 
       // Smooth Camera Interpolation
-      const offsetPos = targetCamPos.clone();
+      offsetPos.copy(targetCamPos);
       offsetPos.x += mouse.x * 1.2;
       offsetPos.y += mouse.y * 0.8;
 
@@ -464,11 +470,21 @@ export function DigitalWorldCanvas() {
       renderer.render(scene, camera);
     };
 
+    const onVisibility = () => {
+      if (!document.hidden && !destroyed && !animationFrameId) {
+        clock.getDelta();
+        render();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
     render();
 
     // --- Cleanup on unmount ---
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      destroyed = true;
+      if (animationFrameId) cancelAnimationFrame(animationFrameId);
+      document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('scroll', updateScrollProgress);
       window.removeEventListener('resize', handleResize);

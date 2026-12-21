@@ -17,10 +17,14 @@ describe('MobileSkills', () => {
     expect(screen.getByText('03')).toBeInTheDocument();
   });
 
-  it('defaults to TypeScript selected and shows its projects and docs link', () => {
+  it('starts with no skill selected by default and opens details only when tapped', () => {
     render(<MobileSkills />);
 
     const tsBtn = screen.getByRole('button', { name: 'TypeScript' });
+    expect(tsBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.queryByRole('link', { name: /read the docs/i })).not.toBeInTheDocument();
+
+    fireEvent.click(tsBtn);
     expect(tsBtn).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByText('Used in 4 of my projects')).toBeInTheDocument();
     expect(
@@ -35,6 +39,9 @@ describe('MobileSkills', () => {
     render(<MobileSkills />);
 
     const tsBtn = screen.getByRole('button', { name: 'TypeScript' });
+    fireEvent.click(tsBtn);
+    expect(tsBtn).toHaveAttribute('aria-pressed', 'true');
+
     fireEvent.click(tsBtn);
     expect(tsBtn).toHaveAttribute('aria-pressed', 'false');
     expect(screen.queryByRole('link', { name: /read the docs/i })).not.toBeInTheDocument();
